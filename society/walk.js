@@ -1,4 +1,4 @@
-// Reality Society walk engine. Data comes from window.WALK (data.js). Every stop is rebuilt from scratch, so no text is left over.
+// Reality Society walk engine (wa5: optional then/changed/now/verdict and extra source links). Data comes from window.WALK (data.js). Every stop is rebuilt from scratch, so no text is left over.
 (function(){
 const W=window.WALK,S=W.stops,N=S.length,$=s=>document.querySelector(s),st=$('#stage');
 const KL=W.kl||{principle:'Principle',shift:'Shift',clash:'Clash'},KD=W.kd||{principle:'what the teaching says',shift:'how practice changed',clash:'where it collided with society'};
@@ -17,13 +17,13 @@ function view(){
  return `<article class="stop k-${s.k}"><div class="hero"><img src="img/${String(i).padStart(2,'0')}.webp?v=${W.imgv||'s1'}" alt="${esc(s.alt||s.head)}"><div class="yr">${esc(s.y)}</div></div>
  <div class="txt"><div class="meta"><span class="chip k k-${s.k}"><i></i>${KL[s.k]}</span><span class="chip">${i} of ${N}</span>${s.thin?'<span class="chip">Thin evidence</span>':''}</div>
  <h2>${esc(s.head)}</h2><p class="who">${esc(s.place)} · ${esc(s.who)}</p>${tl(i)}
- ${quote(s.quote)}<section class="sec"><h3>What happened</h3><p>${esc(s.cap)}</p></section>
+ ${quote(s.quote)}${s.cap?`<section class="sec"><h3>What happened</h3><p>${esc(s.cap)}</p></section>`:''}${s.then?`<section class="sec"><h3>Then</h3><p>${esc(s.then)}</p></section><section class="sec"><h3>What changed</h3><p>${esc(s.changed)}</p></section><section class="sec"><h3>Now</h3><p>${esc(s.now)}</p></section>`:''}${s.verdict?`<section class="sec so verdict"><h3>Honest label</h3><p>${esc(s.verdict)}</p></section>`:''}
  ${s.spread?`<section class="sec"><h3>How it spread</h3><p>${esc(s.spread)}</p></section>`:''}
  ${s.btn?`<p class="sec"><a class="pill" href="${esc(s.btn.href)}">${esc(s.btn.label)}</a></p>`:''}
  ${s.nums?`<section class="sec nums">${s.nums.map(num).join('')}</section>`:''}<section class="sec oh"><h3>Oh</h3><p>${esc(s.oh)}</p></section>${s.so?`<section class="sec so"><h3>So…</h3><p>${esc(s.so)}</p></section>`:''}${s.see?`<p class="sec see">${s.see.map(l=>`<a href="${esc(l[1])}">${esc(l[0])} ›</a>`).join('')}</p>`:''}
- <section class="sec"><h3>Words to know</h3><dl class="terms">${s.terms.map(t=>`<div><dt>${esc(t[0])}:</dt> <dd>${esc(t[1])}</dd></div>`).join('')}</dl></section>
+ ${s.terms?`<section class="sec"><h3>Words to know</h3><dl class="terms">${s.terms.map(t=>`<div><dt>${esc(t[0])}:</dt> <dd>${esc(t[1])}</dd></div>`).join('')}</dl></section>`:''}
  ${s.thin?`<section class="sec thin">Thin evidence: ${esc(s.thin)}</section>`:''}
- <section class="sec src">Source · ${esc(s.src)}${s.url?` · <a href="${esc(s.url)}" target="_blank" rel="noopener">see the original</a>`:''}${s.url2?` · <a href="${esc(s.url2)}" target="_blank" rel="noopener">see the other source</a>`:''}${s.url3?` · <a href="${esc(s.url3)}" target="_blank" rel="noopener">${esc(s.l3||'see the sentencing')}</a>`:''}</section></div></article>`}
+ <section class="sec src">Source · ${esc(s.src)}${s.url?` · <a href="${esc(s.url)}" target="_blank" rel="noopener">see the original</a>`:''}${s.url2?` · <a href="${esc(s.url2)}" target="_blank" rel="noopener">see the other source</a>`:''}${s.url3?` · <a href="${esc(s.url3)}" target="_blank" rel="noopener">${esc(s.l3||'see the sentencing')}</a>`:''}${s.links?s.links.map(l=>` · <a href="${esc(l[1])}" target="_blank" rel="noopener">${esc(l[0])}</a>`).join(''):''}</section></div></article>`}
 function render(dir){st.innerHTML=view();window.scrollTo(0,0);
  $('#prev').disabled=i===0;$('#next').textContent=i===0?'Start':i===N+1?'Done':'Next';$('#next').classList.toggle('go',i===0);
  $('#pos').textContent=i===0?'Introduction':i===N+1?'The end':`${S[i-1].y} · ${i}/${N}`;

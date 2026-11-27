@@ -1,6 +1,6 @@
 // Reality Society walk engine (wa5: optional then/changed/now/verdict and extra source links). Data comes from window.WALK (data.js). Every stop is rebuilt from scratch, so no text is left over.
 (function(){
-const W=window.WALK,S=W.stops,N=S.length,$=s=>document.querySelector(s),st=$('#stage');
+const W=window.WALK,S=W.stops,N=S.length,$=s=>document.querySelector(s),st=$('#stage'),isHadith=/\/hadith\//.test(location.pathname);
 const KL=W.kl||{principle:'Principle',shift:'Shift',clash:'Clash'},KD=W.kd||{principle:'what the teaching says',shift:'how practice changed',clash:'where it collided with society'};
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let i=Math.max(0,Math.min(N+1,parseInt(new URLSearchParams(location.search).get('stop')||'0')||0));
@@ -12,7 +12,7 @@ const tl=cur=>`<div class="tl" aria-hidden="true">${S.map((s,j)=>`<b class="${s.
 const legend=()=>`<div class="legend">${Object.keys(KL).map(k=>`<span class="chip k k-${k}"><i></i>${KL[k]}: ${KD[k]}</span>`).join('')}</div>`;
 function view(){
  if(i===0)return `<div class="eyebrow">Reality Society · a walk</div><h1 class="large">${esc(W.title)}</h1><p class="lede">${esc(W.intro)}</p>${legend()}${tl(0)}<p class="sec"><button class="pill" id="start">Start the walk</button></p><p class="foot">${esc(W.note)}</p>`;
- if(i===N+1)return `<div class="eyebrow">End of the walk</div><h1 class="large">${esc(W.endTitle)}</h1>${tl(N+1)}<div class="sec oh k-principle"><p>${esc(W.endOh)}</p></div>${W.summary?chart(W.summary):''}${W.btn?`<p class="sec"><a class="pill" href="${esc(W.btn.href)}">${esc(W.btn.label)}</a></p>`:''}${want(W.want)}<div class="sec panel"><h3>Still missing from this walk</h3>${W.gaps.map(g=>`<p style="margin-bottom:8px">• ${esc(g)}</p>`).join('')}</div><div class="sec list">${W.next?`<a href="${esc(W.next.href)}">${esc(W.next.label)} <span>›</span></a>`:''}<a href="../">More walks on Reality Society <span>›</span></a><a href="../../">Reality Sourcing <span>›</span></a></div>`;
+ if(i===N+1){const gaps=isHadith?'':`<div class="sec panel"><h3>Still missing from this walk</h3>${W.gaps.map(g=>`<p style="margin-bottom:8px">• ${esc(g)}</p>`).join('')}</div>`;const note=(isHadith&&W.endNote)?`<p class="foot">${esc(W.endNote)}</p>`:'';const more=isHadith?`<a href="../">More hadith walks <span>›</span></a>`:`${W.next?`<a href="${esc(W.next.href)}">${esc(W.next.label)} <span>›</span></a>`:''}<a href="../">More walks on Reality Society <span>›</span></a><a href="../../">Reality Sourcing <span>›</span></a>`;return `<div class="eyebrow">End of the walk</div><h1 class="large">${esc(W.endTitle)}</h1>${tl(N+1)}<div class="sec oh k-principle"><p>${esc(W.endOh)}</p></div>${W.summary?chart(W.summary):''}${W.btn?`<p class="sec"><a class="pill" href="${esc(W.btn.href)}">${esc(W.btn.label)}</a></p>`:''}${want(W.want)}${gaps}${note}<div class="sec list">${more}</div>`;}
  const s=S[i-1];
  return `<article class="stop k-${s.k}"><div class="hero"><img src="img/${String(i).padStart(2,'0')}.webp?v=${W.imgv||'s1'}" alt="${esc(s.alt||s.head)}"><div class="yr">${esc(s.y)}</div></div>
  <div class="txt"><div class="meta"><span class="chip k k-${s.k}"><i></i>${KL[s.k]}</span><span class="chip">${i} of ${N}</span>${s.thin?'<span class="chip">Thin evidence</span>':''}</div>

@@ -86,7 +86,7 @@ window.WALK={
     "ref": "Sahih Muslim 8 (the hadith of Jibril)",
     "url": "https://sunnah.com/muslim:8"
    },
-   "cap": "That is the Prophet's own explanation of ihsan (peace be upon him). It's about worship first, and it spills into everything else.",
+   "cap": "That is the explanation of ihsan by the Prophet (peace be upon him). It's about worship first, and it spills into everything else.",
    "so": "Ihsan isn't showing off. It's doing it well when no one else is looking, because Allah always is.",
    "oh": "The classroom is empty, but the job still counts.",
    "terms": [

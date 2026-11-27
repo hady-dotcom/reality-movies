@@ -5,6 +5,7 @@ window.WALK={
  "note": "Every hadith links to its source. The pictures are painted impressions. The Prophet (peace be upon him) and his companions are never shown.",
  "endTitle": "The hadith, in one line",
  "endOh": "In a noisy, difficult time, Allah's mercy is huge. Don't think 'I can't do it all, so why bother'. Hold on to what you can, and keep holding.",
+ "endNote": "Jami' at-Tirmidhi 2267: at-Tirmidhi graded it gharib; some later scholars, including al-Albani, accepted it. Its grading is discussed, so it is offered here as hope, not as a reason to do less.",
  "want": {
   "title": "Tonight at the mosque",
   "items": [

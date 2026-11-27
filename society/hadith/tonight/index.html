@@ -57,7 +57,7 @@ img { max-width: 100%; display: block; }
   position: absolute;
   inset: 0;
   overflow: auto;
-  padding: 28px 52px 18px;
+  padding: 28px 52px 28px;
   flex-direction: column;
   gap: 16px;
 }
@@ -299,6 +299,7 @@ img { max-width: 100%; display: block; }
 .hbit { padding: 14px 16px; }
 .hbit p { font-size: clamp(13px, 1.05vw, 16px); line-height: 1.35; font-weight: 500; }
 .hbit .src { margin-top: 6px; font-size: 12px; color: var(--mute); }
+.hbit .practise { margin-top: 8px; font-size: 13px; line-height: 1.35; color: var(--mute); font-weight: 500; }
 .linkback { font-size: 14px; color: var(--green); font-weight: 600; text-align: center; margin-top: 6px; }
 
 /* Timers */
@@ -451,7 +452,7 @@ dialog.ex::backdrop { background: rgba(0,0,0,.4); backdrop-filter: blur(8px); }
 
 /* Phone: same chrome model (nav in flow, slide scrolls), stacked typography */
 @media (max-width: 800px), (max-aspect-ratio: 10/13) {
-  .slide { padding: 20px 18px 18px; gap: 14px; }
+  .slide { padding: 20px 18px 36px; gap: 14px; }
   .bar { padding-left: 12px; padding-right: 12px; height: calc(64px + var(--safe-pad)); }
   .bar .brand { display: none; }
   .dots { display: none; }
@@ -643,13 +644,12 @@ dialog.ex::backdrop { background: rgba(0,0,0,.4); backdrop-filter: blur(8px); }
     <div class="which">Hadith 3 of 5 · Knowledge into action</div>
   </div>
   <div class="hadith-body">
-    <figure class="hero-pic"><img src="img/h3.jpg" alt="A book on a wooden stand beside a prayer mat in a lamp-lit mosque courtyard at dusk."></figure>
+    <figure class="hero-pic"><img src="img/h3.jpg" alt="A painted child in sujood on a mosque carpet, still, in a beam of sunlight."></figure>
     <div class="hadith-copy">
       <h1>Go back and pray</h1>
       <div class="quotes">
         <p class="said">The Prophet, peace be upon him, said:</p>
         <blockquote class="quote"><p>Go back and pray, for you have not prayed.</p><div class="src">Sahih al-Bukhari 757</div></blockquote>
-<blockquote class="quote"><p>A servant's feet will not move on the Day of Judgement until he is asked about his knowledge, what he did with it.</p><div class="src">Jami' at-Tirmidhi 2417</div></blockquote>
       </div>
       <div class="walk-cta">
         <a class="pill" href="https://hady-dotcom.github.io/reality-movies/society/hadith/3/" target="_blank" rel="noopener"><svg class="icon"><use href="#i-ext"/></svg> Open the walk</a>
@@ -768,8 +768,9 @@ dialog.ex::backdrop { background: rgba(0,0,0,.4); backdrop-filter: blur(8px); }
       <div class="src">The Prophet, peace be upon him. Sahih al-Bukhari 2989, Sahih Muslim 1009</div>
     </article>
     <article class="card hbit">
-      <p>Faith has seventy-odd branches. Saying something good about your brother is part of that faith.</p>
-      <div class="src">Sahih Muslim 35, and what we practise tonight</div>
+      <p>Faith has seventy-odd branches.</p>
+      <div class="src">The Prophet, peace be upon him. Sahih Muslim 35</div>
+      <p class="practise">Saying something good about your brother is what we practise tonight.</p>
     </article>
   </div>
 

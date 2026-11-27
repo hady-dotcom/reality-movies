@@ -86,7 +86,7 @@ window.WALK={
    "place": "Madinah",
    "who": "Abu Hurairah reported",
    "quote": {
-    "t": "Allah's Messenger kissed al-Hasan ibn 'Ali while al-Aqra' ibn Habis was sitting with him. Al-Aqra' said, 'I have ten children and I have never kissed any of them.' He looked at him and said, 'Whoever does not show mercy will not be shown mercy.'",
+    "t": "Allah's Messenger (peace be upon him) kissed al-Hasan ibn 'Ali while al-Aqra' ibn Habis was sitting with him. Al-Aqra' said, 'I have ten children and I have never kissed any of them.' He looked at him and said, 'Whoever does not show mercy will not be shown mercy.'",
     "ref": "Sahih al-Bukhari 5997",
     "url": "https://sunnah.com/bukhari:5997"
    },

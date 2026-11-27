@@ -16,7 +16,7 @@ window.WALK={
   "links": [
    [
     "Sahih Muslim 249",
-    "https://sunnah.com/muslim:249"
+    "https://sunnah.com/muslim:249a"
    ]
   ]
  },
@@ -32,9 +32,9 @@ window.WALK={
    "place": "A graveyard, Madinah",
    "who": "Abu Hurairah reported",
    "quote": {
-    "t": "The Prophet came to the graveyard and said: 'Peace be upon you, home of believing people. If Allah wills, we will join you. I wish we could see our brothers.' They said, 'Are we not your brothers, Messenger of Allah?' He said, 'You are my companions. Our brothers are those who have not come yet.'",
+    "t": "The Prophet (peace be upon him) came to the graveyard and said: 'Peace be upon you, home of believing people. If Allah wills, we will join you. I wish we could see our brothers.' They said, 'Are we not your brothers, Messenger of Allah (peace be upon him)?' He said, 'You are my companions. Our brothers are those who have not come yet.'",
     "ref": "Sahih Muslim 249 (shortened)",
-    "url": "https://sunnah.com/muslim:249"
+    "url": "https://sunnah.com/muslim:249a"
    },
    "cap": "He was surrounded by the people who loved him most. And he was thinking about people who weren't born yet.",
    "oh": "'Those who have not come yet' includes everyone in this mosque tonight.",
@@ -45,7 +45,7 @@ window.WALK={
     ]
    ],
    "src": "Sahih Muslim 249 on sunnah.com",
-   "url": "https://sunnah.com/muslim:249",
+   "url": "https://sunnah.com/muslim:249a",
    "alt": "Painted graveyard outside old Madinah at dawn, simple stones, palms and mist"
   },
   {
@@ -64,7 +64,7 @@ window.WALK={
     ]
    ],
    "src": "Sahih Muslim 249 on sunnah.com",
-   "url": "https://sunnah.com/muslim:249",
+   "url": "https://sunnah.com/muslim:249a",
    "alt": "Painted winding road from an ancient desert town through domed cities to a modern skyline"
   },
   {
@@ -83,7 +83,7 @@ window.WALK={
     ]
    ],
    "src": "Sahih Muslim 249 on sunnah.com",
-   "url": "https://sunnah.com/muslim:249",
+   "url": "https://sunnah.com/muslim:249a",
    "alt": "Painted old open book on a wooden stand, a child's hand resting on the page by lamplight"
   },
   {
@@ -95,7 +95,7 @@ window.WALK={
    "quote": {
     "t": "They will come with shining faces, hands and feet from the traces of wudu, and I will go ahead of them to the Pool.",
     "ref": "Sahih Muslim 249",
-    "url": "https://sunnah.com/muslim:249"
+    "url": "https://sunnah.com/muslim:249a"
    },
    "cap": "He compared it to a man finding his own horses with white markings in a herd of black ones.",
    "so": "Wudu leaves a mark you can't see now. On that Day it will shine.",
@@ -111,7 +111,7 @@ window.WALK={
     ]
    ],
    "src": "Sahih Muslim 249 on sunnah.com",
-   "url": "https://sunnah.com/muslim:249",
+   "url": "https://sunnah.com/muslim:249a",
    "alt": "Painted father and two small children walking to a Canadian mosque among autumn trees"
   },
   {
@@ -130,7 +130,7 @@ window.WALK={
     ]
    ],
    "src": "Applying Sahih Muslim 249",
-   "url": "https://sunnah.com/muslim:249",
+   "url": "https://sunnah.com/muslim:249a",
    "alt": "Painted girl on her bed by a window at night, hands raised in dua under the stars"
   },
   {
@@ -149,7 +149,7 @@ window.WALK={
     ]
    ],
    "src": "Applying Sahih Muslim 249",
-   "url": "https://sunnah.com/muslim:249",
+   "url": "https://sunnah.com/muslim:249a",
    "alt": "Painted children's hands writing cards at a lamplit mosque table, one card showing a heart and crescent"
   }
  ],

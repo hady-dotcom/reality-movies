@@ -19,7 +19,7 @@ window.WALK={
     "https://sunnah.com/bukhari:757"
    ],
    [
-    "Jami' at-Tirmidhi 2417",
+    "Jami' at-Tirmidhi 2417, graded weak (da'if) on sunnah.com",
     "https://sunnah.com/tirmidhi:2417"
    ]
   ]
@@ -36,7 +36,7 @@ window.WALK={
    "place": "The Prophet's mosque, Madinah",
    "who": "Abu Hurairah reported",
    "quote": {
-    "t": "A man entered the mosque and prayed, then came and greeted the Prophet. He returned the greeting and said: 'Go back and pray, for you have not prayed.' This happened three times.",
+    "t": "A man entered the mosque and prayed, then came and greeted the Prophet (peace be upon him). He returned the greeting and said: 'Go back and pray, for you have not prayed.' This happened three times.",
     "ref": "Sahih al-Bukhari 757 (shortened)",
     "url": "https://sunnah.com/bukhari:757"
    },
@@ -107,7 +107,7 @@ window.WALK={
    "who": "Abu Barzah reported the Prophet (peace be upon him) said",
    "quote": {
     "t": "The feet of a servant will not move on the Day of Resurrection until he is asked about his life and how he spent it, his knowledge and what he did with it, his wealth, where he got it and how he spent it, and his body and how he used it.",
-    "ref": "Jami' at-Tirmidhi 2417",
+    "ref": "Jami' at-Tirmidhi 2417, graded weak (da'if) on sunnah.com",
     "url": "https://sunnah.com/tirmidhi:2417"
    },
    "cap": "The question isn't only 'what do you know?' It's 'what did you do with it?'",
@@ -119,7 +119,7 @@ window.WALK={
      "the day everyone is brought back and asked about their life."
     ]
    ],
-   "src": "Jami' at-Tirmidhi 2417 on sunnah.com",
+   "src": "Jami' at-Tirmidhi 2417, graded weak (da'if) on sunnah.com",
    "url": "https://sunnah.com/tirmidhi:2417",
    "alt": "Painted desk by lamplight with a green-bound book on a stand, a notebook and small shoes ready to go"
   },
@@ -151,7 +151,7 @@ window.WALK={
      "one prayer tonight, slow and settled in every position."
     ]
    ],
-   "src": "Applying Sahih al-Bukhari 757 and Jami' at-Tirmidhi 2417",
+   "src": "Applying Sahih al-Bukhari 757",
    "url": "https://sunnah.com/bukhari:757",
    "alt": "Painted row of children praying in a lamplit mosque hall, seen from behind"
   }

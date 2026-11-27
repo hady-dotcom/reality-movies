@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Salahin · Friday evening</title>
+<style>
+:root {
+  --bg: #f2f2f7;
+  --card: #ffffff;
+  --ink: #1d1d1f;
+  --mute: #6e6e73;
+  --line: rgba(0,0,0,.08);
+  --green: #0e3b2e;
+  --green-2: #1a5c45;
+  --gold: #c4a35a;
+  --gold-soft: #e8d5a3;
+  --blue: #0071e3;
+  --blue-2: #0077ed;
+  --red: #c43c31;
+  --shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 28px rgba(0,0,0,.06);
+  --radius: 22px;
+  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --ar: "SF Arabic", "Geeza Pro", "Noto Naskh Arabic", "Noto Sans Arabic", serif;
+  --nav: 72px;
+  --safe-pad: env(safe-area-inset-bottom, 0px);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  height: 100%;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+body { overflow: hidden; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+button:disabled { opacity: .35; cursor: default; }
+a { color: inherit; }
+img { max-width: 100%; display: block; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+
+/* Sprite icons */
+.icon { width: 1.1em; height: 1.1em; display: inline-block; vertical-align: -0.15em; stroke: currentColor; fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+
+.deck { height: 100dvh; display: flex; flex-direction: column; }
+.slides {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  min-height: 0;
+}
+.slide {
+  display: none;
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+  padding: 28px 52px 18px;
+  flex-direction: column;
+  gap: 16px;
+}
+.slide.on { display: flex; }
+
+/* Nav */
+.bar {
+  flex-shrink: 0;
+  height: calc(var(--nav) + var(--safe-pad));
+  padding: 0 28px var(--safe-pad);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: rgba(242,242,247,.88);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-top: 1px solid var(--line);
+  z-index: 30;
+}
+.bar .brand { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--mute); margin-right: auto; }
+.bar .pos { font-size: 14px; color: var(--mute); font-variant-numeric: tabular-nums; min-width: 3.5em; text-align: center; }
+.dots { display: flex; gap: 5px; align-items: center; }
+.dots b { width: 6px; height: 6px; border-radius: 99px; background: #d2d2d7; display: block; transition: width .2s, background .2s; }
+.dots b.on { width: 18px; background: var(--green); }
+.nav-btn {
+  min-width: 92px;
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 99px;
+  background: var(--card);
+  box-shadow: 0 1px 2px rgba(0,0,0,.06);
+  font-size: 15px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.nav-btn:hover:not(:disabled) { background: #fff; }
+.nav-btn.primary { background: var(--green); color: #fff; }
+.nav-btn.ghost { background: transparent; box-shadow: none; color: var(--mute); min-width: auto; padding: 0 10px; font-weight: 500; font-size: 14px; }
+
+/* Type */
+.eyebrow {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.eyebrow .when { color: var(--gold-soft); background: rgba(14,59,46,.08); color: var(--green); padding: 4px 10px; border-radius: 99px; letter-spacing: .08em; }
+.slide h1 {
+  font-size: clamp(28px, 3.4vw, 52px);
+  font-weight: 650;
+  letter-spacing: -.03em;
+  line-height: 1.08;
+}
+.lede { font-size: clamp(16px, 1.45vw, 22px); color: var(--mute); line-height: 1.45; max-width: 42em; }
+.cite { font-size: 13px; color: var(--mute); letter-spacing: .01em; }
+
+/* Cards */
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.row { display: flex; gap: 16px; }
+.row > * { min-width: 0; }
+.grow { flex: 1; }
+
+/* Hero (slide 1) */
+.hero {
+  background: linear-gradient(145deg, #0b2e24 0%, #164a38 58%, #12382c 100%);
+  color: #fff;
+  border-radius: 28px;
+  padding: 26px 34px 28px;
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  right: -8%; top: -50%;
+  width: 48%; height: 180%;
+  background: radial-gradient(circle, rgba(196,163,90,.32), transparent 68%);
+  pointer-events: none;
+}
+.hero .eyebrow { color: var(--gold-soft); }
+.hero .eyebrow .when { background: rgba(232,213,163,.16); color: var(--gold-soft); }
+.hero h1 { color: #fff; margin: 8px 0 8px; }
+.hero .lede { color: rgba(255,255,255,.78); max-width: 28em; }
+
+/* Phrase cards */
+.phrases { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.phrase { padding: 20px 22px 18px; display: flex; flex-direction: column; gap: 4px; position: relative; overflow: hidden; }
+.phrase::before {
+  content: "";
+  position: absolute; left: 0; top: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--green), var(--gold));
+}
+.phrase .ar {
+  font-family: var(--ar);
+  font-size: clamp(26px, 2.4vw, 36px);
+  line-height: 1.85;
+  direction: rtl;
+  text-align: left;
+  color: var(--green);
+  padding: .1em 0;
+}
+.phrase .tl { font-size: clamp(16px, 1.3vw, 20px); font-weight: 650; letter-spacing: -.02em; }
+.phrase .mn { font-size: 15px; color: var(--mute); }
+
+/* Mid row: sit + donate + tally */
+.split { display: grid; grid-template-columns: 1.35fr .85fr; gap: 16px; align-items: stretch; }
+.note { padding: 20px 24px; display: flex; flex-direction: column; justify-content: center; gap: 12px; }
+.note p { font-size: clamp(16px, 1.35vw, 20px); line-height: 1.4; }
+.note p strong { font-weight: 650; }
+.bits { display: flex; flex-direction: column; gap: 10px; }
+.bit { display: flex; gap: 12px; align-items: flex-start; font-size: 16px; line-height: 1.35; color: #3d3d42; }
+.bit .mark {
+  width: 32px; height: 32px; flex-shrink: 0;
+  border-radius: 9px;
+  background: #eef5f1;
+  color: var(--green);
+  display: grid; place-items: center;
+}
+.bit .mark .icon { width: 18px; height: 18px; }
+
+/* Tally */
+.tally { padding: 20px 24px 18px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 4px; }
+.tally .lbl { font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--mute); }
+.tally .num { font-size: clamp(48px, 5.4vw, 80px); font-weight: 650; letter-spacing: -.04em; font-variant-numeric: tabular-nums; color: var(--green); line-height: 1; padding: 4px 0 6px; }
+.tally .sub { font-size: 14px; color: var(--mute); margin-bottom: 8px; }
+.plus {
+  height: 44px; padding: 0 22px; border-radius: 99px;
+  background: var(--green); color: #fff; font-weight: 600; font-size: 16px;
+}
+.plus:hover { background: var(--green-2); }
+.plus:active { transform: scale(.98); }
+
+/* Three good things */
+.trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.good { padding: 18px 20px 16px; display: flex; gap: 14px; align-items: flex-start; }
+.good .n {
+  width: 36px; height: 36px; flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--green); color: #fff;
+  display: grid; place-items: center;
+  font-weight: 650; font-size: 16px;
+}
+.good h3 { font-size: clamp(16px, 1.25vw, 19px); font-weight: 650; letter-spacing: -.02em; line-height: 1.25; margin-bottom: 4px; }
+.good p { font-size: 14px; color: var(--mute); line-height: 1.35; }
+.foot-cite { font-size: 13px; color: var(--mute); text-align: center; padding-top: 2px; }
+
+/* Tonight path (slide 2) */
+.path { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; flex: 0 0 auto; }
+.path .card { padding: 22px 22px 20px; display: flex; flex-direction: column; gap: 8px; min-height: 132px; }
+.path .when { font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--green); }
+.path h3 { font-size: clamp(18px, 1.5vw, 24px); font-weight: 650; letter-spacing: -.02em; }
+.path p { font-size: 15px; color: var(--mute); line-height: 1.4; }
+.philosophy {
+  margin-top: 8px;
+  padding: 20px 28px;
+  text-align: center;
+  font-size: clamp(18px, 1.6vw, 24px);
+  font-weight: 500;
+  font-style: italic;
+  letter-spacing: -.02em;
+  color: var(--green);
+}
+
+/* Hadith slides */
+.hadith-slide { gap: 14px; }
+.hadith-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-shrink: 0; }
+.hadith-head .which { font-size: 14px; font-weight: 600; color: var(--mute); letter-spacing: .06em; text-transform: uppercase; }
+.hadith-body { flex: 1; display: grid; grid-template-columns: 1.15fr .95fr; gap: 22px; min-height: 0; }
+.hero-pic {
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  background: #ddd;
+  min-height: 0;
+  position: relative;
+}
+.hero-pic img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.hadith-copy { display: flex; flex-direction: column; min-height: 0; }
+.hadith-copy h1 { margin: 0 0 12px; }
+.quotes { display: flex; flex-direction: column; gap: 12px; flex: 0 1 auto; }
+.quote {
+  background: var(--card);
+  border-radius: 18px;
+  padding: 16px 20px 14px;
+  box-shadow: var(--shadow);
+  border-left: 3px solid var(--gold);
+}
+.quote p { font-size: clamp(16px, 1.35vw, 22px); line-height: 1.4; letter-spacing: -.015em; font-weight: 500; }
+.quote .src { margin-top: 8px; font-size: 13px; color: var(--mute); }
+.said { font-size: 13px; color: var(--mute); margin-bottom: 8px; }
+.walk-cta { display: flex; align-items: center; gap: 18px; margin-top: 22px; flex-shrink: 0; }
+.pill {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: 48px; padding: 0 24px; border-radius: 99px;
+  background: var(--blue); color: #fff; font-weight: 600; font-size: 16px;
+  text-decoration: none; white-space: nowrap;
+}
+.pill:hover { background: var(--blue-2); }
+.qr-box {
+  width: 132px; flex-shrink: 0;
+  background: #fff; border-radius: 16px; padding: 8px 8px 6px;
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+.qr-box .qr-svg { width: 100%; height: auto; display: block; border-radius: 6px; }
+.qr-box figcaption { font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--mute); padding: 4px 0 2px; }
+
+/* Compliment cards intro */
+.prompts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; flex: 0 0 auto; }
+.prompt { padding: 24px 22px 22px; display: flex; flex-direction: column; gap: 8px; min-height: 220px; }
+.prompt .qn { width: 32px; height: 32px; border-radius: 50%; background: #eef5f1; color: var(--green); display: grid; place-items: center; font-weight: 650; font-size: 15px; }
+.prompt h3 { font-size: clamp(16px, 1.4vw, 22px); font-weight: 650; letter-spacing: -.02em; }
+.prompt p { font-size: 15px; color: var(--mute); line-height: 1.4; }
+
+/* Play and look */
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; flex: 0 0 auto; align-items: stretch; }
+.panel { padding: 22px 24px 20px; display: flex; flex-direction: column; gap: 8px; height: 100%; }
+.panel h3 { font-size: clamp(20px, 1.7vw, 26px); font-weight: 650; letter-spacing: -.02em; display: flex; align-items: center; gap: 10px; }
+.panel p { font-size: clamp(15px, 1.2vw, 18px); color: #3d3d42; line-height: 1.4; }
+.panel .hint { font-size: 14px; color: var(--mute); }
+.trust {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+}
+.trust .card { padding: 14px 18px; font-size: 15px; line-height: 1.4; color: #3d3d42; display: flex; gap: 10px; align-items: flex-start; }
+.trust strong { font-weight: 650; color: var(--ink); }
+.hbits { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.hbit { padding: 14px 16px; }
+.hbit p { font-size: clamp(13px, 1.05vw, 16px); line-height: 1.35; font-weight: 500; }
+.hbit .src { margin-top: 6px; font-size: 12px; color: var(--mute); }
+.linkback { font-size: 14px; color: var(--green); font-weight: 600; text-align: center; margin-top: 6px; }
+
+/* Timers */
+.timer {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 16px 20px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 220px;
+}
+.timer .t-time {
+  font-size: clamp(40px, 5vw, 64px);
+  font-weight: 650;
+  letter-spacing: -.04em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  color: var(--green);
+}
+.timer.done .t-time { color: var(--red); }
+.t-bar { width: 100%; height: 4px; background: #ecece8; border-radius: 99px; overflow: hidden; }
+.t-bar span { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, var(--green), var(--gold)); border-radius: 99px; }
+.timer.done .t-bar span { background: var(--red); width: 0 !important; }
+.t-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.t-actions button {
+  height: 36px; padding: 0 14px; border-radius: 99px;
+  background: #f2f2f7; font-size: 14px; font-weight: 600;
+}
+.t-actions button.go { background: var(--green); color: #fff; }
+.timer .t-lbl { font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--mute); }
+
+/* Card fill */
+.fill-grid { display: grid; grid-template-columns: 1.2fr .9fr .75fr; gap: 16px; flex: 1 1 auto; min-height: 280px; max-height: 56vh; align-items: stretch; }
+.fill-copy { display: flex; flex-direction: column; gap: 12px; }
+.example-card {
+  background: linear-gradient(180deg, #fbf8f1, #f4efe3);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  padding: 18px 20px 16px;
+  text-align: left;
+  cursor: pointer;
+  border: 1px solid rgba(196,163,90,.28);
+  display: flex; flex-direction: column; gap: 8px;
+  height: 100%;
+}
+.example-card:hover { transform: translateY(-1px); }
+.example-card .tag { font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--green); }
+.example-card h3 { font-size: 18px; font-weight: 650; letter-spacing: -.02em; }
+.example-card .preview { font-size: 14px; color: #4a4a45; line-height: 1.4; }
+.example-card .tap { margin-top: auto; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--mute); }
+.cards-count { padding: 18px 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 6px; }
+.cards-count .num { font-size: clamp(40px, 4.5vw, 64px); font-weight: 650; letter-spacing: -.04em; color: var(--green); font-variant-numeric: tabular-nums; line-height: 1; }
+.cards-count .sub { font-size: 14px; color: var(--mute); }
+.mini-row { display: flex; gap: 8px; }
+
+/* Plays */
+.plays { display: grid; grid-template-columns: 1.25fr .85fr; gap: 16px; flex: 0 1 auto; }
+.how { padding: 18px 22px 16px; display: flex; flex-direction: column; gap: 8px; height: 100%; }
+.how ol { padding-left: 1.2em; display: flex; flex-direction: column; gap: 5px; }
+.how li { font-size: clamp(14px, 1.15vw, 17px); line-height: 1.35; }
+.how li strong { font-weight: 650; }
+.warn {
+  margin-top: auto;
+  background: #f7f1e3;
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 14px;
+  line-height: 1.35;
+  color: #3d3d42;
+}
+.tools { display: flex; flex-direction: column; gap: 12px; }
+.picker { padding: 16px 18px 16px; display: flex; flex-direction: column; gap: 12px; align-items: stretch; }
+.picker .lbl { font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--mute); }
+.stepper { display: flex; align-items: center; justify-content: center; gap: 12px; }
+.stepper button {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: #f2f2f7; font-size: 20px; font-weight: 500; line-height: 1;
+}
+.stepper .n { font-size: 32px; font-weight: 650; letter-spacing: -.03em; min-width: 1.4em; text-align: center; font-variant-numeric: tabular-nums; }
+.groups { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; width: 100%; padding-top: 10px; border-top: 1px solid var(--line); }
+.gnum {
+  aspect-ratio: 1;
+  border-radius: 10px;
+  background: #eef5f1;
+  color: var(--green);
+  display: grid; place-items: center;
+  font-weight: 650; font-size: 15px;
+}
+.scenes { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+.scene { padding: 12px 14px 12px; }
+.scene .hn { font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--green); margin-bottom: 4px; }
+.scene p { font-size: 14px; line-height: 1.4; color: #3d3d42; }
+
+/* Close */
+.close-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 22px; flex: 1; min-height: 0; align-items: center; }
+.close-left { display: flex; flex-direction: column; justify-content: center; gap: 16px; }
+.close-left h1 { font-size: clamp(36px, 4.2vw, 64px); }
+.totals { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.total { padding: 18px 18px 16px; text-align: center; }
+.total .num { font-size: clamp(36px, 4vw, 56px); font-weight: 650; letter-spacing: -.04em; color: var(--green); font-variant-numeric: tabular-nums; line-height: 1; }
+.total .lbl { font-size: 13px; color: var(--mute); margin-top: 6px; }
+.close-qr { background: var(--card); border-radius: 28px; box-shadow: var(--shadow); padding: 22px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 10px; }
+.close-qr img { width: min(240px, 100%); height: auto; border-radius: 8px; background: #fff; }
+.close-qr p { font-size: 15px; color: var(--mute); line-height: 1.4; max-width: 18em; }
+.blessing { font-size: 16px; color: var(--green); font-weight: 500; }
+
+/* Modal */
+dialog.ex {
+  border: 0; border-radius: 28px; padding: 0;
+  max-width: 520px; width: calc(100% - 32px);
+  box-shadow: 0 24px 80px rgba(0,0,0,.28);
+  background: transparent;
+}
+dialog.ex::backdrop { background: rgba(0,0,0,.4); backdrop-filter: blur(8px); }
+.ex-paper {
+  background: linear-gradient(180deg, #fbf8f1, #f3eee2);
+  border-radius: 28px;
+  padding: 32px 32px 28px;
+}
+.ex-paper header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+.ex-paper h2 { font-size: 22px; font-weight: 650; letter-spacing: -.02em; }
+.ex-paper .x { width: 36px; height: 36px; border-radius: 50%; background: rgba(0,0,0,.06); font-size: 20px; }
+.field { margin: 0 0 16px; }
+.field .k { font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--green); margin-bottom: 4px; }
+.field .v { font-size: 18px; line-height: 1.45; letter-spacing: -.01em; }
+
+/* Notes */
+.notes {
+  display: none;
+  position: fixed;
+  right: 20px;
+  bottom: calc(var(--nav) + var(--safe-pad) + 16px);
+  width: min(360px, calc(100% - 40px));
+  max-height: 46vh;
+  overflow: auto;
+  background: rgba(29,29,31,.94);
+  color: #f5f5f7;
+  border-radius: 18px;
+  padding: 16px 18px 18px;
+  z-index: 40;
+  box-shadow: 0 16px 48px rgba(0,0,0,.3);
+}
+.notes.show { display: block; }
+.notes h3 { font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-soft); margin-bottom: 8px; }
+.notes p { font-size: 14px; line-height: 1.45; color: rgba(255,255,255,.9); white-space: pre-wrap; }
+
+/* Phone: same chrome model (nav in flow, slide scrolls), stacked typography */
+@media (max-width: 800px), (max-aspect-ratio: 10/13) {
+  .slide { padding: 20px 18px 18px; gap: 14px; }
+  .bar { padding-left: 12px; padding-right: 12px; height: calc(64px + var(--safe-pad)); }
+  .bar .brand { display: none; }
+  .dots { display: none; }
+  .nav-btn { min-width: 78px; height: 38px; font-size: 14px; }
+  .hero { padding: 20px 20px 22px; border-radius: 22px; }
+  .phrases, .trio, .split, .path, .hadith-body, .prompts, .two, .trust, .hbits, .fill-grid, .plays, .scenes, .close-grid, .totals {
+    grid-template-columns: 1fr;
+  }
+  .row { flex-direction: column; }
+  .phrase .ar { font-size: 28px; text-align: center; }
+  .phrase { text-align: center; }
+  .tally .num, .cards-count .num, .timer .t-time, .total .num { font-size: 56px; }
+  .hadith-body { display: flex; flex-direction: column; }
+  .hero-pic { aspect-ratio: 16/10; width: 100%; height: auto; flex: 0 0 auto; }
+  .walk-cta { flex-wrap: wrap; justify-content: center; }
+  .qr-box { width: 148px; margin-inline: auto; }
+  .hadith-head { flex-direction: column; gap: 4px; }
+  .fill-grid, .plays, .two, .path, .prompts { display: flex; flex-direction: column; flex: 0 0 auto; min-height: 0; max-height: none; }
+  .example-card, .timer, .cards-count { min-height: 0; }
+  .groups { max-height: none; }
+  .scenes { grid-template-columns: 1fr; }
+  .close-grid { align-items: stretch; }
+  .close-qr img { width: 200px; }
+  .notes { right: 12px; left: 12px; width: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
+
+.timer.compact { min-width: 0; width: 100%; margin-top: 10px; box-shadow: none; background: #f6f3ec; padding: 14px 14px 12px; }
+.timer.compact .t-time { font-size: 36px; }
+.tapin-label { font-size: 14px; font-weight: 650; color: var(--green); margin-top: 4px; }
+.bit .mark .icon { width: 20px; height: 20px; }
+
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+  <symbol fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" id="i-chev-l" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" id="i-chev-r" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" id="i-tasbih" viewBox="0 0 24 24"><circle cx="8" cy="7" r="1.4"/><circle cx="12" cy="5.5" r="1.4"/><circle cx="16" cy="7" r="1.4"/><circle cx="18.2" cy="11" r="1.4"/><circle cx="16.5" cy="15" r="1.4"/><circle cx="12" cy="16.8" r="1.4"/><circle cx="7.5" cy="15" r="1.4"/><circle cx="5.8" cy="11" r="1.4"/><path d="M12 16.8v3.4"/></symbol>
+  <symbol fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="2.2"/><path d="M4.5 18c.4-2.8 2.3-4.2 4.5-4.2S13.1 15.2 13.5 18"/><circle cx="16" cy="9" r="1.8"/><path d="M15 13.8c2 .2 3.6 1.4 4 3.7"/></symbol>
+  <symbol fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" id="i-mosque" viewBox="0 0 24 24"><path d="M12 3.5l.2 2"/><path d="M6 20V12.5a6 6 0 0 1 12 0V20"/><path d="M4 20h16"/><path d="M10 20v-4h4v4"/></symbol>
+  <symbol fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4.5l3 2"/></symbol>
+  <symbol fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" id="i-gather" viewBox="0 0 24 24"><path d="M4 18c.6-4 3.4-6 8-6s7.4 2 8 6"/><path d="M12 4.5v3"/><path d="M8 5.5l1 2.2"/><path d="M16 5.5l-1 2.2"/></symbol>
+  <symbol fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" id="i-play" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.2"/><rect x="13" y="4" width="7" height="7" rx="1.2"/><rect x="4" y="13" width="7" height="7" rx="1.2"/><rect x="13" y="13" width="7" height="7" rx="1.2"/></symbol>
+  <symbol fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" id="i-look" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/></symbol>
+  <symbol fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" id="i-card" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 10h8M8 14h5"/></symbol>
+  <symbol fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" id="i-ext" viewBox="0 0 24 24"><path d="M10 6H7a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2v-3"/><path d="M13 5h6v6M19 5l-8 8"/></symbol>
+</svg>
+
+<div class="deck">
+  <div class="slides" id="slides">
+<section class="slide " data-slide="1" data-notes="Welcome people as they come in. Beads and counters should already be out. Ask children to sit with an adult and count. You or a helper tap +100 as they report. Mention lightly that the angels come to gatherings of remembrance (Muslim 2700). Close on the three good things.">
+
+  <header class="hero">
+    <div class="eyebrow"><span class="when">5:15</span> Zikr as we arrive</div>
+    <h1>Arrive and remember Allah</h1>
+    <p class="lede">Pick up beads or a counter. Sit with an adult. Count how many you can say in this time.</p>
+  </header>
+  <div class="phrases">
+    <article class="card phrase">
+      <div class="ar" lang="ar" dir="rtl">الحَمْدُ لِلّٰهِ</div>
+      <div class="tl">Alhamdulillah</div>
+      <div class="mn">All praise is for Allah</div>
+    </article>
+    <article class="card phrase">
+      <div class="ar" lang="ar" dir="rtl">أَسْتَغْفِرُ اللّٰهَ</div>
+      <div class="tl">Astaghfirullah</div>
+      <div class="mn">I ask Allah's forgiveness</div>
+    </article>
+    <article class="card phrase">
+      <div class="ar" lang="ar" dir="rtl">شُكْرًا لِلّٰهِ</div>
+      <div class="tl">Shukrullah</div>
+      <div class="mn">Thanks be to Allah</div>
+    </article>
+  </div>
+  <div class="split">
+    <div class="card note">
+      <div class="bits">
+        <div class="bit"><span class="mark"><svg class="icon"><use href="#i-people"/></svg></span><p><strong>Sit with an adult.</strong> Tell them your count. They will encourage you.</p></div>
+        <div class="bit"><span class="mark"><svg class="icon"><use href="#i-mosque"/></svg></span><p><strong>For every 100</strong> you say, a donation goes to the mosque. We are building something for this place, together.</p></div>
+      </div>
+    </div>
+    <div class="card tally">
+      <div class="lbl">Our count</div>
+      <div class="num" id="zikr-num">0</div>
+      <div class="sub">For every 100, a donation to the mosque</div>
+      <button type="button" class="plus" id="zikr-plus">Add 100</button>
+    </div>
+  </div>
+  <div class="trio">
+    <article class="card good">
+      <div class="n">1</div>
+      <div>
+        <h3>We begin with dhikr</h3>
+        <p>We start the evening on a good thing.</p>
+      </div>
+    </article>
+    <article class="card good">
+      <div class="n">2</div>
+      <div>
+        <h3>A gathering the angels attend</h3>
+        <p>They come where Allah is remembered.</p>
+      </div>
+    </article>
+    <article class="card good">
+      <div class="n">3</div>
+      <div>
+        <h3>On time, and we build for the mosque</h3>
+        <p>Coming early helps everyone, and every 100 is a gift.</p>
+      </div>
+    </article>
+  </div>
+  <p class="foot-cite">The angels surround gatherings of remembrance. Sahih Muslim 2700</p>
+
+</section>
+<section class="slide " data-slide="2" data-notes="Talk over this path. What is new tonight: hadith in pictures they can walk through and share, compliment cards for good they actually see, play that includes looking for good, then short plays. If it stays stories, what is the point? Parents can follow later with the QR.">
+
+  <div class="eyebrow"><span class="when">5:20</span> The evening</div>
+  <h1>What's new tonight</h1>
+  <p class="lede">A short evening, done a new way. Hadith are not only stories. We see them, practise them, and take them home.</p>
+  <div class="path">
+    <article class="card"><div class="when">5:25</div><h3>Hadith in pictures</h3><p>Five walks, picture by picture, until it clicks.</p></article>
+    <article class="card"><div class="when">5:40</div><h3>Compliment cards</h3><p>Write the good you actually saw.</p></article>
+    <article class="card"><div class="when">5:50</div><h3>Play and look</h3><p>Games around the room, and eyes open for good.</p></article>
+    <article class="card"><div class="when">6:20</div><h3>Cards, round two</h3><p>Think again, closer to the hadith.</p></article>
+    <article class="card"><div class="when">6:30</div><h3>Act it out</h3><p>Short plays in small groups.</p></article>
+    <article class="card"><div class="when">Close</div><h3>Take it home</h3><p>Tell your parents what you liked. Walk it again this week.</p></article>
+  </div>
+  <div class="card philosophy">If stories stay stories, what's the point?</div>
+
+</section>
+<section class="slide hadith-slide" data-slide="3" data-notes="Read the hadith slowly. Let the picture sit. Ihsan means doing it as beautifully as you can; itqan means the job fits, it is finished, it holds. Invite phones to the walk with the QR. Do not rush.">
+
+  <div class="hadith-head">
+    <div class="eyebrow"><span class="when">5:25</span> Hadith in pictures</div>
+    <div class="which">Hadith 1 of 5 · Excellence</div>
+  </div>
+  <div class="hadith-body">
+    <figure class="hero-pic"><img src="img/h1.jpg" alt="A painted view of Madinah at sunrise, palm trees and mud-brick houses around a quiet courtyard, with no people."></figure>
+    <div class="hadith-copy">
+      <h1>Do it beautifully</h1>
+      <div class="quotes">
+        <p class="said">The Prophet, peace be upon him, said:</p>
+        <blockquote class="quote"><p>Allah has prescribed ihsan (excellence) in all things.</p><div class="src">Sahih Muslim 1955</div></blockquote>
+<blockquote class="quote"><p>Allah loves that when one of you does a job, he does it with itqan.</p><div class="src">al-Bayhaqi; graded hasan by al-Albani, al-Silsila al-Sahiha 1113</div></blockquote>
+      </div>
+      <div class="walk-cta">
+        <a class="pill" href="https://hady-dotcom.github.io/reality-movies/society/hadith/1/" target="_blank" rel="noopener"><svg class="icon"><use href="#i-ext"/></svg> Open the walk</a>
+        <figure class="qr-box">
+          <svg class="qr-svg" viewBox="0 0 37 37" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="QR code"><rect width="100%" height="100%" fill="#fff"/><path d="M2,2H3V3H2zM3,2H4V3H3zM4,2H5V3H4zM5,2H6V3H5zM6,2H7V3H6zM7,2H8V3H7zM8,2H9V3H8zM11,2H12V3H11zM12,2H13V3H12zM13,2H14V3H13zM15,2H16V3H15zM16,2H17V3H16zM18,2H19V3H18zM20,2H21V3H20zM24,2H25V3H24zM28,2H29V3H28zM29,2H30V3H29zM30,2H31V3H30zM31,2H32V3H31zM32,2H33V3H32zM33,2H34V3H33zM34,2H35V3H34zM2,3H3V4H2zM8,3H9V4H8zM10,3H11V4H10zM13,3H14V4H13zM18,3H19V4H18zM19,3H20V4H19zM22,3H23V4H22zM23,3H24V4H23zM24,3H25V4H24zM28,3H29V4H28zM34,3H35V4H34zM2,4H3V5H2zM4,4H5V5H4zM5,4H6V5H5zM6,4H7V5H6zM8,4H9V5H8zM10,4H11V5H10zM14,4H15V5H14zM16,4H17V5H16zM18,4H19V5H18zM21,4H22V5H21zM22,4H23V5H22zM23,4H24V5H23zM24,4H25V5H24zM28,4H29V5H28zM30,4H31V5H30zM31,4H32V5H31zM32,4H33V5H32zM34,4H35V5H34zM2,5H3V6H2zM4,5H5V6H4zM5,5H6V6H5zM6,5H7V6H6zM8,5H9V6H8zM10,5H11V6H10zM13,5H14V6H13zM15,5H16V6H15zM16,5H17V6H16zM17,5H18V6H17zM19,5H20V6H19zM22,5H23V6H22zM23,5H24V6H23zM25,5H26V6H25zM26,5H27V6H26zM28,5H29V6H28zM30,5H31V6H30zM31,5H32V6H31zM32,5H33V6H32zM34,5H35V6H34zM2,6H3V7H2zM4,6H5V7H4zM5,6H6V7H5zM6,6H7V7H6zM8,6H9V7H8zM12,6H13V7H12zM15,6H16V7H15zM19,6H20V7H19zM20,6H21V7H20zM21,6H22V7H21zM23,6H24V7H23zM24,6H25V7H24zM25,6H26V7H25zM26,6H27V7H26zM28,6H29V7H28zM30,6H31V7H30zM31,6H32V7H31zM32,6H33V7H32zM34,6H35V7H34zM2,7H3V8H2zM8,7H9V8H8zM15,7H16V8H15zM16,7H17V8H16zM18,7H19V8H18zM20,7H21V8H20zM22,7H23V8H22zM24,7H25V8H24zM28,7H29V8H28zM34,7H35V8H34zM2,8H3V9H2zM3,8H4V9H3zM4,8H5V9H4zM5,8H6V9H5zM6,8H7V9H6zM7,8H8V9H7zM8,8H9V9H8zM10,8H11V9H10zM12,8H13V9H12zM14,8H15V9H14zM16,8H17V9H16zM18,8H19V9H18zM20,8H21V9H20zM22,8H23V9H22zM24,8H25V9H24zM26,8H27V9H26zM28,8H29V9H28zM29,8H30V9H29zM30,8H31V9H30zM31,8H32V9H31zM32,8H33V9H32zM33,8H34V9H33zM34,8H35V9H34zM10,9H11V10H10zM11,9H12V10H11zM13,9H14V10H13zM14,9H15V10H14zM16,9H17V10H16zM17,9H18V10H17zM18,9H19V10H18zM25,9H26V10H25zM26,9H27V10H26zM2,10H3V11H2zM8,10H9V11H8zM10,10H11V11H10zM14,10H15V11H14zM15,10H16V11H15zM16,10H17V11H16zM19,10H20V11H19zM21,10H22V11H21zM24,10H25V11H24zM26,10H27V11H26zM27,10H28V11H27zM28,10H29V11H28zM31,10H32V11H31zM32,10H33V11H32zM33,10H34V11H33zM2,11H3V12H2zM6,11H7V12H6zM7,11H8V12H7zM9,11H10V12H9zM10,11H11V12H10zM11,11H12V12H11zM12,11H13V12H12zM15,11H16V12H15zM17,11H18V12H17zM19,11H20V12H19zM21,11H22V12H21zM24,11H25V12H24zM25,11H26V12H25zM26,11H27V12H26zM30,11H31V12H30zM31,11H32V12H31zM32,11H33V12H32zM3,12H4V13H3zM4,12H5V13H4zM5,12H6V13H5zM8,12H9V13H8zM10,12H11V13H10zM15,12H16V13H15zM16,12H17V13H16zM17,12H18V13H17zM18,12H19V13H18zM20,12H21V13H20zM27,12H28V13H27zM28,12H29V13H28zM30,12H31V13H30zM32,12H33V13H32zM33,12H34V13H33zM4,13H5V14H4zM5,13H6V14H5zM6,13H7V14H6zM7,13H8V14H7zM9,13H10V14H9zM11,13H12V14H11zM12,13H13V14H12zM13,13H14V14H13zM14,13H15V14H14zM16,13H17V14H16zM20,13H21V14H20zM21,13H22V14H21zM22,13H23V14H22zM24,13H25V14H24zM26,13H27V14H26zM27,13H28V14H27zM29,13H30V14H29zM30,13H31V14H30zM31,13H32V14H31zM32,13H33V14H32zM33,13H34V14H33zM6,14H7V15H6zM7,14H8V15H7zM8,14H9V15H8zM9,14H10V15H9zM10,14H11V15H10zM11,14H12V15H11zM12,14H13V15H12zM13,14H14V15H13zM15,14H16V15H15zM16,14H17V15H16zM18,14H19V15H18zM28,14H29V15H28zM29,14H30V15H29zM33,14H34V15H33zM34,14H35V15H34zM2,15H3V16H2zM3,15H4V16H3zM5,15H6V16H5zM12,15H13V16H12zM14,15H15V16H14zM15,15H16V16H15zM17,15H18V16H17zM20,15H21V16H20zM21,15H22V16H21zM22,15H23V16H22zM23,15H24V16H23zM25,15H26V16H25zM28,15H29V16H28zM29,15H30V16H29zM31,15H32V16H31zM33,15H34V16H33zM34,15H35V16H34zM3,16H4V17H3zM4,16H5V17H4zM6,16H7V17H6zM7,16H8V17H7zM8,16H9V17H8zM11,16H12V17H11zM14,16H15V17H14zM15,16H16V17H15zM17,16H18V17H17zM24,16H25V17H24zM27,16H28V17H27zM28,16H29V17H28zM32,16H33V17H32zM33,16H34V17H33zM2,17H3V18H2zM5,17H6V18H5zM6,17H7V18H6zM9,17H10V18H9zM10,17H11V18H10zM11,17H12V18H11zM18,17H19V18H18zM20,17H21V18H20zM27,17H28V18H27zM29,17H30V18H29zM31,17H32V18H31zM32,17H33V18H32zM34,17H35V18H34zM6,18H7V19H6zM8,18H9V19H8zM10,18H11V19H10zM11,18H12V19H11zM12,18H13V19H12zM13,18H14V19H13zM19,18H20V19H19zM24,18H25V19H24zM27,18H28V19H27zM29,18H30V19H29zM30,18H31V19H30zM34,18H35V19H34zM2,19H3V20H2zM3,19H4V20H3zM5,19H6V20H5zM7,19H8V20H7zM15,19H16V20H15zM16,19H17V20H16zM17,19H18V20H17zM18,19H19V20H18zM20,19H21V20H20zM21,19H22V20H21zM23,19H24V20H23zM24,19H25V20H24zM25,19H26V20H25zM28,19H29V20H28zM31,19H32V20H31zM32,19H33V20H32zM34,19H35V20H34zM3,20H4V21H3zM4,20H5V21H4zM7,20H8V21H7zM8,20H9V21H8zM9,20H10V21H9zM12,20H13V21H12zM13,20H14V21H13zM15,20H16V21H15zM17,20H18V21H17zM18,20H19V21H18zM19,20H20V21H19zM20,20H21V21H20zM21,20H22V21H21zM25,20H26V21H25zM26,20H27V21H26zM29,20H30V21H29zM31,20H32V21H31zM32,20H33V21H32zM34,20H35V21H34zM10,21H11V22H10zM11,21H12V22H11zM14,21H15V22H14zM15,21H16V22H15zM16,21H17V22H16zM17,21H18V22H17zM18,21H19V22H18zM22,21H23V22H22zM24,21H25V22H24zM27,21H28V22H27zM28,21H29V22H28zM30,21H31V22H30zM31,21H32V22H31zM32,21H33V22H32zM33,21H34V22H33zM4,22H5V23H4zM5,22H6V23H5zM8,22H9V23H8zM9,22H10V23H9zM14,22H15V23H14zM19,22H20V23H19zM21,22H22V23H21zM22,22H23V23H22zM24,22H25V23H24zM26,22H27V23H26zM27,22H28V23H27zM29,22H30V23H29zM30,22H31V23H30zM31,22H32V23H31zM33,22H34V23H33zM2,23H3V24H2zM3,23H4V24H3zM4,23H5V24H4zM6,23H7V24H6zM9,23H10V24H9zM10,23H11V24H10zM13,23H14V24H13zM14,23H15V24H14zM16,23H17V24H16zM17,23H18V24H17zM19,23H20V24H19zM20,23H21V24H20zM21,23H22V24H21zM24,23H25V24H24zM25,23H26V24H25zM27,23H28V24H27zM30,23H31V24H30zM2,24H3V25H2zM4,24H5V25H4zM5,24H6V25H5zM6,24H7V25H6zM8,24H9V25H8zM9,24H10V25H9zM13,24H14V25H13zM14,24H15V25H14zM16,24H17V25H16zM17,24H18V25H17zM20,24H21V25H20zM22,24H23V25H22zM23,24H24V25H23zM24,24H25V25H24zM28,24H29V25H28zM31,24H32V25H31zM32,24H33V25H32zM33,24H34V25H33zM2,25H3V26H2zM5,25H6V26H5zM6,25H7V26H6zM10,25H11V26H10zM14,25H15V26H14zM18,25H19V26H18zM20,25H21V26H20zM22,25H23V26H22zM26,25H27V26H26zM30,25H31V26H30zM31,25H32V26H31zM32,25H33V26H32zM34,25H35V26H34zM2,26H3V27H2zM3,26H4V27H3zM4,26H5V27H4zM5,26H6V27H5zM6,26H7V27H6zM7,26H8V27H7zM8,26H9V27H8zM10,26H11V27H10zM12,26H13V27H12zM13,26H14V27H13zM16,26H17V27H16zM17,26H18V27H17zM18,26H19V27H18zM21,26H22V27H21zM22,26H23V27H22zM26,26H27V27H26zM27,26H28V27H27zM28,26H29V27H28zM29,26H30V27H29zM30,26H31V27H30zM10,27H11V28H10zM11,27H12V28H11zM15,27H16V28H15zM17,27H18V28H17zM21,27H22V28H21zM22,27H23V28H22zM26,27H27V28H26zM30,27H31V28H30zM32,27H33V28H32zM34,27H35V28H34zM2,28H3V29H2zM3,28H4V29H3zM4,28H5V29H4zM5,28H6V29H5zM6,28H7V29H6zM7,28H8V29H7zM8,28H9V29H8zM11,28H12V29H11zM13,28H14V29H13zM16,28H17V29H16zM17,28H18V29H17zM22,28H23V29H22zM25,28H26V29H25zM26,28H27V29H26zM28,28H29V29H28zM30,28H31V29H30zM32,28H33V29H32zM33,28H34V29H33zM2,29H3V30H2zM8,29H9V30H8zM11,29H12V30H11zM12,29H13V30H12zM14,29H15V30H14zM17,29H18V30H17zM18,29H19V30H18zM20,29H21V30H20zM21,29H22V30H21zM25,29H26V30H25zM26,29H27V30H26zM30,29H31V30H30zM31,29H32V30H31zM32,29H33V30H32zM2,30H3V31H2zM4,30H5V31H4zM5,30H6V31H5zM6,30H7V31H6zM8,30H9V31H8zM12,30H13V31H12zM13,30H14V31H13zM15,30H16V31H15zM16,30H17V31H16zM17,30H18V31H17zM18,30H19V31H18zM19,30H20V31H19zM21,30H22V31H21zM24,30H25V31H24zM26,30H27V31H26zM27,30H28V31H27zM28,30H29V31H28zM29,30H30V31H29zM30,30H31V31H30zM31,30H32V31H31zM2,31H3V32H2zM4,31H5V32H4zM5,31H6V32H5zM6,31H7V32H6zM8,31H9V32H8zM11,31H12V32H11zM17,31H18V32H17zM18,31H19V32H18zM20,31H21V32H20zM21,31H22V32H21zM22,31H23V32H22zM25,31H26V32H25zM26,31H27V32H26zM27,31H28V32H27zM29,31H30V32H29zM30,31H31V32H30zM31,31H32V32H31zM32,31H33V32H32zM33,31H34V32H33zM34,31H35V32H34zM2,32H3V33H2zM4,32H5V33H4zM5,32H6V33H5zM6,32H7V33H6zM8,32H9V33H8zM12,32H13V33H12zM13,32H14V33H13zM17,32H18V33H17zM19,32H20V33H19zM21,32H22V33H21zM24,32H25V33H24zM25,32H26V33H25zM26,32H27V33H26zM27,32H28V33H27zM29,32H30V33H29zM30,32H31V33H30zM31,32H32V33H31zM32,32H33V33H32zM33,32H34V33H33zM34,32H35V33H34zM2,33H3V34H2zM8,33H9V34H8zM11,33H12V34H11zM13,33H14V34H13zM14,33H15V34H14zM15,33H16V34H15zM16,33H17V34H16zM24,33H25V34H24zM27,33H28V34H27zM29,33H30V34H29zM30,33H31V34H30zM31,33H32V34H31zM32,33H33V34H32zM2,34H3V35H2zM3,34H4V35H3zM4,34H5V35H4zM5,34H6V35H5zM6,34H7V35H6zM7,34H8V35H7zM8,34H9V35H8zM10,34H11V35H10zM11,34H12V35H11zM13,34H14V35H13zM15,34H16V35H15zM19,34H20V35H19zM21,34H22V35H21zM24,34H25V35H24zM25,34H26V35H25zM26,34H27V35H26zM28,34H29V35H28zM29,34H30V35H29zM31,34H32V35H31zM33,34H34V35H33z" fill="#0e3b2e"/></svg>
+          <figcaption>Scan to open</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+
+</section>
+<section class="slide hadith-slide" data-slide="4" data-notes="Mercy down, respect up. Ask them to picture someone younger and someone older in this room. QR for the walk. Later they will look for this during play.">
+
+  <div class="hadith-head">
+    <div class="eyebrow"><span class="when">5:25</span> Hadith in pictures</div>
+    <div class="which">Hadith 2 of 5 · Our young and our elders</div>
+  </div>
+  <div class="hadith-body">
+    <figure class="hero-pic"><img src="img/h2.jpg" alt="A boy holds a door open and a toddler's hand as an elder with a walking stick goes through, in a quietly lit hallway."></figure>
+    <div class="hadith-copy">
+      <h1>Mercy and respect</h1>
+      <div class="quotes">
+        <p class="said">The Prophet, peace be upon him, said:</p>
+        <blockquote class="quote"><p>He is not one of us who does not show mercy to our young and respect our elders.</p><div class="src">Jami' at-Tirmidhi 1919, Sunan Abi Dawud 4943</div></blockquote>
+      </div>
+      <div class="walk-cta">
+        <a class="pill" href="https://hady-dotcom.github.io/reality-movies/society/hadith/2/" target="_blank" rel="noopener"><svg class="icon"><use href="#i-ext"/></svg> Open the walk</a>
+        <figure class="qr-box">
+          <svg class="qr-svg" viewBox="0 0 37 37" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="QR code"><rect width="100%" height="100%" fill="#fff"/><path d="M2,2H3V3H2zM3,2H4V3H3zM4,2H5V3H4zM5,2H6V3H5zM6,2H7V3H6zM7,2H8V3H7zM8,2H9V3H8zM11,2H12V3H11zM12,2H13V3H12zM13,2H14V3H13zM15,2H16V3H15zM16,2H17V3H16zM18,2H19V3H18zM20,2H21V3H20zM24,2H25V3H24zM28,2H29V3H28zM29,2H30V3H29zM30,2H31V3H30zM31,2H32V3H31zM32,2H33V3H32zM33,2H34V3H33zM34,2H35V3H34zM2,3H3V4H2zM8,3H9V4H8zM10,3H11V4H10zM11,3H12V4H11zM12,3H13V4H12zM13,3H14V4H13zM15,3H16V4H15zM18,3H19V4H18zM19,3H20V4H19zM22,3H23V4H22zM23,3H24V4H23zM24,3H25V4H24zM28,3H29V4H28zM34,3H35V4H34zM2,4H3V5H2zM4,4H5V5H4zM5,4H6V5H5zM6,4H7V5H6zM8,4H9V5H8zM10,4H11V5H10zM14,4H15V5H14zM18,4H19V5H18zM21,4H22V5H21zM22,4H23V5H22zM23,4H24V5H23zM24,4H25V5H24zM28,4H29V5H28zM30,4H31V5H30zM31,4H32V5H31zM32,4H33V5H32zM34,4H35V5H34zM2,5H3V6H2zM4,5H5V6H4zM5,5H6V6H5zM6,5H7V6H6zM8,5H9V6H8zM10,5H11V6H10zM11,5H12V6H11zM12,5H13V6H12zM13,5H14V6H13zM15,5H16V6H15zM16,5H17V6H16zM17,5H18V6H17zM19,5H20V6H19zM22,5H23V6H22zM23,5H24V6H23zM25,5H26V6H25zM26,5H27V6H26zM28,5H29V6H28zM30,5H31V6H30zM31,5H32V6H31zM32,5H33V6H32zM34,5H35V6H34zM2,6H3V7H2zM4,6H5V7H4zM5,6H6V7H5zM6,6H7V7H6zM8,6H9V7H8zM12,6H13V7H12zM15,6H16V7H15zM19,6H20V7H19zM20,6H21V7H20zM21,6H22V7H21zM23,6H24V7H23zM24,6H25V7H24zM25,6H26V7H25zM26,6H27V7H26zM28,6H29V7H28zM30,6H31V7H30zM31,6H32V7H31zM32,6H33V7H32zM34,6H35V7H34zM2,7H3V8H2zM8,7H9V8H8zM13,7H14V8H13zM14,7H15V8H14zM15,7H16V8H15zM16,7H17V8H16zM18,7H19V8H18zM20,7H21V8H20zM22,7H23V8H22zM24,7H25V8H24zM28,7H29V8H28zM34,7H35V8H34zM2,8H3V9H2zM3,8H4V9H3zM4,8H5V9H4zM5,8H6V9H5zM6,8H7V9H6zM7,8H8V9H7zM8,8H9V9H8zM10,8H11V9H10zM12,8H13V9H12zM14,8H15V9H14zM16,8H17V9H16zM18,8H19V9H18zM20,8H21V9H20zM22,8H23V9H22zM24,8H25V9H24zM26,8H27V9H26zM28,8H29V9H28zM29,8H30V9H29zM30,8H31V9H30zM31,8H32V9H31zM32,8H33V9H32zM33,8H34V9H33zM34,8H35V9H34zM10,9H11V10H10zM11,9H12V10H11zM13,9H14V10H13zM14,9H15V10H14zM16,9H17V10H16zM17,9H18V10H17zM18,9H19V10H18zM25,9H26V10H25zM26,9H27V10H26zM2,10H3V11H2zM8,10H9V11H8zM10,10H11V11H10zM13,10H14V11H13zM14,10H15V11H14zM15,10H16V11H15zM16,10H17V11H16zM19,10H20V11H19zM21,10H22V11H21zM24,10H25V11H24zM26,10H27V11H26zM27,10H28V11H27zM28,10H29V11H28zM31,10H32V11H31zM32,10H33V11H32zM33,10H34V11H33zM6,11H7V12H6zM7,11H8V12H7zM9,11H10V12H9zM10,11H11V12H10zM12,11H13V12H12zM15,11H16V12H15zM17,11H18V12H17zM19,11H20V12H19zM21,11H22V12H21zM24,11H25V12H24zM25,11H26V12H25zM26,11H27V12H26zM30,11H31V12H30zM31,11H32V12H31zM32,11H33V12H32zM2,12H3V13H2zM3,12H4V13H3zM4,12H5V13H4zM5,12H6V13H5zM8,12H9V13H8zM10,12H11V13H10zM11,12H12V13H11zM15,12H16V13H15zM16,12H17V13H16zM17,12H18V13H17zM18,12H19V13H18zM20,12H21V13H20zM27,12H28V13H27zM28,12H29V13H28zM30,12H31V13H30zM32,12H33V13H32zM33,12H34V13H33zM3,13H4V14H3zM4,13H5V14H4zM5,13H6V14H5zM7,13H8V14H7zM9,13H10V14H9zM11,13H12V14H11zM12,13H13V14H12zM13,13H14V14H13zM14,13H15V14H14zM16,13H17V14H16zM20,13H21V14H20zM21,13H22V14H21zM22,13H23V14H22zM24,13H25V14H24zM26,13H27V14H26zM27,13H28V14H27zM29,13H30V14H29zM30,13H31V14H30zM31,13H32V14H31zM32,13H33V14H32zM33,13H34V14H33zM3,14H4V15H3zM6,14H7V15H6zM7,14H8V15H7zM8,14H9V15H8zM9,14H10V15H9zM10,14H11V15H10zM12,14H13V15H12zM13,14H14V15H13zM15,14H16V15H15zM16,14H17V15H16zM18,14H19V15H18zM28,14H29V15H28zM29,14H30V15H29zM33,14H34V15H33zM34,14H35V15H34zM2,15H3V16H2zM3,15H4V16H3zM7,15H8V16H7zM14,15H15V16H14zM15,15H16V16H15zM17,15H18V16H17zM20,15H21V16H20zM21,15H22V16H21zM22,15H23V16H22zM23,15H24V16H23zM25,15H26V16H25zM28,15H29V16H28zM29,15H30V16H29zM31,15H32V16H31zM33,15H34V16H33zM34,15H35V16H34zM3,16H4V17H3zM6,16H7V17H6zM7,16H8V17H7zM8,16H9V17H8zM9,16H10V17H9zM10,16H11V17H10zM11,16H12V17H11zM15,16H16V17H15zM17,16H18V17H17zM24,16H25V17H24zM27,16H28V17H27zM28,16H29V17H28zM32,16H33V17H32zM33,16H34V17H33zM2,17H3V18H2zM6,17H7V18H6zM9,17H10V18H9zM10,17H11V18H10zM11,17H12V18H11zM18,17H19V18H18zM20,17H21V18H20zM27,17H28V18H27zM29,17H30V18H29zM31,17H32V18H31zM32,17H33V18H32zM34,17H35V18H34zM6,18H7V19H6zM8,18H9V19H8zM9,18H10V19H9zM10,18H11V19H10zM11,18H12V19H11zM12,18H13V19H12zM19,18H20V19H19zM24,18H25V19H24zM27,18H28V19H27zM29,18H30V19H29zM30,18H31V19H30zM34,18H35V19H34zM2,19H3V20H2zM3,19H4V20H3zM5,19H6V20H5zM6,19H7V20H6zM7,19H8V20H7zM16,19H17V20H16zM17,19H18V20H17zM18,19H19V20H18zM20,19H21V20H20zM21,19H22V20H21zM23,19H24V20H23zM24,19H25V20H24zM25,19H26V20H25zM28,19H29V20H28zM31,19H32V20H31zM32,19H33V20H32zM34,19H35V20H34zM2,20H3V21H2zM3,20H4V21H3zM4,20H5V21H4zM6,20H7V21H6zM7,20H8V21H7zM8,20H9V21H8zM9,20H10V21H9zM13,20H14V21H13zM15,20H16V21H15zM16,20H17V21H16zM17,20H18V21H17zM18,20H19V21H18zM19,20H20V21H19zM20,20H21V21H20zM21,20H22V21H21zM25,20H26V21H25zM26,20H27V21H26zM29,20H30V21H29zM31,20H32V21H31zM32,20H33V21H32zM34,20H35V21H34zM2,21H3V22H2zM7,21H8V22H7zM10,21H11V22H10zM12,21H13V22H12zM14,21H15V22H14zM15,21H16V22H15zM16,21H17V22H16zM17,21H18V22H17zM18,21H19V22H18zM22,21H23V22H22zM24,21H25V22H24zM27,21H28V22H27zM28,21H29V22H28zM30,21H31V22H30zM31,21H32V22H31zM32,21H33V22H32zM33,21H34V22H33zM2,22H3V23H2zM4,22H5V23H4zM5,22H6V23H5zM6,22H7V23H6zM8,22H9V23H8zM9,22H10V23H9zM11,22H12V23H11zM19,22H20V23H19zM21,22H22V23H21zM22,22H23V23H22zM24,22H25V23H24zM26,22H27V23H26zM27,22H28V23H27zM29,22H30V23H29zM30,22H31V23H30zM31,22H32V23H31zM33,22H34V23H33zM2,23H3V24H2zM3,23H4V24H3zM6,23H7V24H6zM13,23H14V24H13zM14,23H15V24H14zM16,23H17V24H16zM17,23H18V24H17zM19,23H20V24H19zM20,23H21V24H20zM21,23H22V24H21zM24,23H25V24H24zM25,23H26V24H25zM27,23H28V24H27zM30,23H31V24H30zM2,24H3V25H2zM6,24H7V25H6zM8,24H9V25H8zM14,24H15V25H14zM16,24H17V25H16zM17,24H18V25H17zM20,24H21V25H20zM22,24H23V25H22zM23,24H24V25H23zM24,24H25V25H24zM28,24H29V25H28zM31,24H32V25H31zM32,24H33V25H32zM33,24H34V25H33zM2,25H3V26H2zM4,25H5V26H4zM6,25H7V26H6zM18,25H19V26H18zM20,25H21V26H20zM22,25H23V26H22zM26,25H27V26H26zM30,25H31V26H30zM31,25H32V26H31zM32,25H33V26H32zM34,25H35V26H34zM2,26H3V27H2zM3,26H4V27H3zM5,26H6V27H5zM6,26H7V27H6zM7,26H8V27H7zM8,26H9V27H8zM9,26H10V27H9zM10,26H11V27H10zM12,26H13V27H12zM13,26H14V27H13zM16,26H17V27H16zM17,26H18V27H17zM18,26H19V27H18zM21,26H22V27H21zM22,26H23V27H22zM26,26H27V27H26zM27,26H28V27H27zM28,26H29V27H28zM29,26H30V27H29zM30,26H31V27H30zM10,27H11V28H10zM17,27H18V28H17zM21,27H22V28H21zM22,27H23V28H22zM26,27H27V28H26zM30,27H31V28H30zM32,27H33V28H32zM34,27H35V28H34zM2,28H3V29H2zM3,28H4V29H3zM4,28H5V29H4zM5,28H6V29H5zM6,28H7V29H6zM7,28H8V29H7zM8,28H9V29H8zM11,28H12V29H11zM12,28H13V29H12zM13,28H14V29H13zM17,28H18V29H17zM22,28H23V29H22zM25,28H26V29H25zM26,28H27V29H26zM28,28H29V29H28zM30,28H31V29H30zM32,28H33V29H32zM33,28H34V29H33zM2,29H3V30H2zM8,29H9V30H8zM11,29H12V30H11zM14,29H15V30H14zM16,29H17V30H16zM17,29H18V30H17zM18,29H19V30H18zM20,29H21V30H20zM21,29H22V30H21zM25,29H26V30H25zM26,29H27V30H26zM30,29H31V30H30zM31,29H32V30H31zM32,29H33V30H32zM2,30H3V31H2zM4,30H5V31H4zM5,30H6V31H5zM6,30H7V31H6zM8,30H9V31H8zM11,30H12V31H11zM12,30H13V31H12zM13,30H14V31H13zM15,30H16V31H15zM17,30H18V31H17zM18,30H19V31H18zM19,30H20V31H19zM21,30H22V31H21zM24,30H25V31H24zM26,30H27V31H26zM27,30H28V31H27zM28,30H29V31H28zM29,30H30V31H29zM30,30H31V31H30zM31,30H32V31H31zM2,31H3V32H2zM4,31H5V32H4zM5,31H6V32H5zM6,31H7V32H6zM8,31H9V32H8zM11,31H12V32H11zM14,31H15V32H14zM16,31H17V32H16zM17,31H18V32H17zM18,31H19V32H18zM20,31H21V32H20zM21,31H22V32H21zM22,31H23V32H22zM25,31H26V32H25zM26,31H27V32H26zM27,31H28V32H27zM29,31H30V32H29zM30,31H31V32H30zM31,31H32V32H31zM32,31H33V32H32zM33,31H34V32H33zM34,31H35V32H34zM2,32H3V33H2zM4,32H5V33H4zM5,32H6V33H5zM6,32H7V33H6zM8,32H9V33H8zM12,32H13V33H12zM17,32H18V33H17zM19,32H20V33H19zM21,32H22V33H21zM24,32H25V33H24zM25,32H26V33H25zM26,32H27V33H26zM27,32H28V33H27zM29,32H30V33H29zM30,32H31V33H30zM31,32H32V33H31zM32,32H33V33H32zM33,32H34V33H33zM34,32H35V33H34zM2,33H3V34H2zM8,33H9V34H8zM11,33H12V34H11zM15,33H16V34H15zM16,33H17V34H16zM24,33H25V34H24zM27,33H28V34H27zM29,33H30V34H29zM30,33H31V34H30zM31,33H32V34H31zM32,33H33V34H32zM2,34H3V35H2zM3,34H4V35H3zM4,34H5V35H4zM5,34H6V35H5zM6,34H7V35H6zM7,34H8V35H7zM8,34H9V35H8zM10,34H11V35H10zM11,34H12V35H11zM15,34H16V35H15zM19,34H20V35H19zM21,34H22V35H21zM24,34H25V35H24zM25,34H26V35H25zM26,34H27V35H26zM28,34H29V35H28zM29,34H30V35H29zM31,34H32V35H31zM33,34H34V35H33z" fill="#0e3b2e"/></svg>
+          <figcaption>Scan to open</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+
+</section>
+<section class="slide hadith-slide" data-slide="5" data-notes="The man prayed quickly and was sent back three times, until he asked to be taught. Knowledge matters when it is done. Leave space after the second quote.">
+
+  <div class="hadith-head">
+    <div class="eyebrow"><span class="when">5:25</span> Hadith in pictures</div>
+    <div class="which">Hadith 3 of 5 · Knowledge into action</div>
+  </div>
+  <div class="hadith-body">
+    <figure class="hero-pic"><img src="img/h3.jpg" alt="A book on a wooden stand beside a prayer mat in a lamp-lit mosque courtyard at dusk."></figure>
+    <div class="hadith-copy">
+      <h1>Go back and pray</h1>
+      <div class="quotes">
+        <p class="said">The Prophet, peace be upon him, said:</p>
+        <blockquote class="quote"><p>Go back and pray, for you have not prayed.</p><div class="src">Sahih al-Bukhari 757</div></blockquote>
+<blockquote class="quote"><p>A servant's feet will not move on the Day of Judgement until he is asked about his knowledge, what he did with it.</p><div class="src">Jami' at-Tirmidhi 2417</div></blockquote>
+      </div>
+      <div class="walk-cta">
+        <a class="pill" href="https://hady-dotcom.github.io/reality-movies/society/hadith/3/" target="_blank" rel="noopener"><svg class="icon"><use href="#i-ext"/></svg> Open the walk</a>
+        <figure class="qr-box">
+          <svg class="qr-svg" viewBox="0 0 37 37" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="QR code"><rect width="100%" height="100%" fill="#fff"/><path d="M2,2H3V3H2zM3,2H4V3H3zM4,2H5V3H4zM5,2H6V3H5zM6,2H7V3H6zM7,2H8V3H7zM8,2H9V3H8zM11,2H12V3H11zM12,2H13V3H12zM13,2H14V3H13zM15,2H16V3H15zM16,2H17V3H16zM18,2H19V3H18zM20,2H21V3H20zM24,2H25V3H24zM28,2H29V3H28zM29,2H30V3H29zM30,2H31V3H30zM31,2H32V3H31zM32,2H33V3H32zM33,2H34V3H33zM34,2H35V3H34zM2,3H3V4H2zM8,3H9V4H8zM10,3H11V4H10zM12,3H13V4H12zM13,3H14V4H13zM15,3H16V4H15zM18,3H19V4H18zM19,3H20V4H19zM22,3H23V4H22zM23,3H24V4H23zM24,3H25V4H24zM28,3H29V4H28zM34,3H35V4H34zM2,4H3V5H2zM4,4H5V5H4zM5,4H6V5H5zM6,4H7V5H6zM8,4H9V5H8zM10,4H11V5H10zM14,4H15V5H14zM16,4H17V5H16zM18,4H19V5H18zM21,4H22V5H21zM22,4H23V5H22zM23,4H24V5H23zM24,4H25V5H24zM28,4H29V5H28zM30,4H31V5H30zM31,4H32V5H31zM32,4H33V5H32zM34,4H35V5H34zM2,5H3V6H2zM4,5H5V6H4zM5,5H6V6H5zM6,5H7V6H6zM8,5H9V6H8zM10,5H11V6H10zM12,5H13V6H12zM13,5H14V6H13zM14,5H15V6H14zM15,5H16V6H15zM16,5H17V6H16zM17,5H18V6H17zM19,5H20V6H19zM22,5H23V6H22zM23,5H24V6H23zM25,5H26V6H25zM26,5H27V6H26zM28,5H29V6H28zM30,5H31V6H30zM31,5H32V6H31zM32,5H33V6H32zM34,5H35V6H34zM2,6H3V7H2zM4,6H5V7H4zM5,6H6V7H5zM6,6H7V7H6zM8,6H9V7H8zM12,6H13V7H12zM13,6H14V7H13zM15,6H16V7H15zM19,6H20V7H19zM20,6H21V7H20zM21,6H22V7H21zM23,6H24V7H23zM24,6H25V7H24zM25,6H26V7H25zM26,6H27V7H26zM28,6H29V7H28zM30,6H31V7H30zM31,6H32V7H31zM32,6H33V7H32zM34,6H35V7H34zM2,7H3V8H2zM8,7H9V8H8zM13,7H14V8H13zM14,7H15V8H14zM15,7H16V8H15zM16,7H17V8H16zM18,7H19V8H18zM20,7H21V8H20zM22,7H23V8H22zM24,7H25V8H24zM28,7H29V8H28zM34,7H35V8H34zM2,8H3V9H2zM3,8H4V9H3zM4,8H5V9H4zM5,8H6V9H5zM6,8H7V9H6zM7,8H8V9H7zM8,8H9V9H8zM10,8H11V9H10zM12,8H13V9H12zM14,8H15V9H14zM16,8H17V9H16zM18,8H19V9H18zM20,8H21V9H20zM22,8H23V9H22zM24,8H25V9H24zM26,8H27V9H26zM28,8H29V9H28zM29,8H30V9H29zM30,8H31V9H30zM31,8H32V9H31zM32,8H33V9H32zM33,8H34V9H33zM34,8H35V9H34zM10,9H11V10H10zM11,9H12V10H11zM13,9H14V10H13zM14,9H15V10H14zM16,9H17V10H16zM17,9H18V10H17zM18,9H19V10H18zM25,9H26V10H25zM26,9H27V10H26zM2,10H3V11H2zM8,10H9V11H8zM10,10H11V11H10zM14,10H15V11H14zM15,10H16V11H15zM16,10H17V11H16zM19,10H20V11H19zM21,10H22V11H21zM24,10H25V11H24zM26,10H27V11H26zM27,10H28V11H27zM28,10H29V11H28zM31,10H32V11H31zM32,10H33V11H32zM33,10H34V11H33zM6,11H7V12H6zM7,11H8V12H7zM9,11H10V12H9zM10,11H11V12H10zM12,11H13V12H12zM15,11H16V12H15zM17,11H18V12H17zM19,11H20V12H19zM21,11H22V12H21zM24,11H25V12H24zM25,11H26V12H25zM26,11H27V12H26zM30,11H31V12H30zM31,11H32V12H31zM32,11H33V12H32zM4,12H5V13H4zM5,12H6V13H5zM8,12H9V13H8zM10,12H11V13H10zM12,12H13V13H12zM15,12H16V13H15zM16,12H17V13H16zM17,12H18V13H17zM18,12H19V13H18zM20,12H21V13H20zM27,12H28V13H27zM28,12H29V13H28zM30,12H31V13H30zM32,12H33V13H32zM33,12H34V13H33zM2,13H3V14H2zM3,13H4V14H3zM4,13H5V14H4zM5,13H6V14H5zM7,13H8V14H7zM9,13H10V14H9zM11,13H12V14H11zM12,13H13V14H12zM13,13H14V14H13zM14,13H15V14H14zM16,13H17V14H16zM20,13H21V14H20zM21,13H22V14H21zM22,13H23V14H22zM24,13H25V14H24zM26,13H27V14H26zM27,13H28V14H27zM29,13H30V14H29zM30,13H31V14H30zM31,13H32V14H31zM32,13H33V14H32zM33,13H34V14H33zM5,14H6V15H5zM8,14H9V15H8zM9,14H10V15H9zM12,14H13V15H12zM13,14H14V15H13zM15,14H16V15H15zM16,14H17V15H16zM18,14H19V15H18zM28,14H29V15H28zM29,14H30V15H29zM33,14H34V15H33zM34,14H35V15H34zM2,15H3V16H2zM3,15H4V16H3zM4,15H5V16H4zM5,15H6V16H5zM9,15H10V16H9zM12,15H13V16H12zM14,15H15V16H14zM15,15H16V16H15zM17,15H18V16H17zM20,15H21V16H20zM21,15H22V16H21zM22,15H23V16H22zM23,15H24V16H23zM25,15H26V16H25zM28,15H29V16H28zM29,15H30V16H29zM31,15H32V16H31zM33,15H34V16H33zM34,15H35V16H34zM3,16H4V17H3zM4,16H5V17H4zM6,16H7V17H6zM7,16H8V17H7zM8,16H9V17H8zM9,16H10V17H9zM10,16H11V17H10zM11,16H12V17H11zM14,16H15V17H14zM15,16H16V17H15zM17,16H18V17H17zM24,16H25V17H24zM27,16H28V17H27zM28,16H29V17H28zM32,16H33V17H32zM33,16H34V17H33zM2,17H3V18H2zM5,17H6V18H5zM6,17H7V18H6zM9,17H10V18H9zM10,17H11V18H10zM11,17H12V18H11zM13,17H14V18H13zM14,17H15V18H14zM18,17H19V18H18zM20,17H21V18H20zM27,17H28V18H27zM29,17H30V18H29zM31,17H32V18H31zM32,17H33V18H32zM34,17H35V18H34zM4,18H5V19H4zM6,18H7V19H6zM8,18H9V19H8zM10,18H11V19H10zM11,18H12V19H11zM12,18H13V19H12zM19,18H20V19H19zM24,18H25V19H24zM27,18H28V19H27zM29,18H30V19H29zM30,18H31V19H30zM34,18H35V19H34zM3,19H4V20H3zM5,19H6V20H5zM6,19H7V20H6zM7,19H8V20H7zM16,19H17V20H16zM17,19H18V20H17zM18,19H19V20H18zM20,19H21V20H20zM21,19H22V20H21zM23,19H24V20H23zM24,19H25V20H24zM25,19H26V20H25zM28,19H29V20H28zM31,19H32V20H31zM32,19H33V20H32zM34,19H35V20H34zM4,20H5V21H4zM8,20H9V21H8zM9,20H10V21H9zM11,20H12V21H11zM13,20H14V21H13zM15,20H16V21H15zM17,20H18V21H17zM18,20H19V21H18zM19,20H20V21H19zM20,20H21V21H20zM21,20H22V21H21zM25,20H26V21H25zM26,20H27V21H26zM29,20H30V21H29zM31,20H32V21H31zM32,20H33V21H32zM34,20H35V21H34zM6,21H7V22H6zM7,21H8V22H7zM10,21H11V22H10zM14,21H15V22H14zM15,21H16V22H15zM16,21H17V22H16zM17,21H18V22H17zM18,21H19V22H18zM22,21H23V22H22zM24,21H25V22H24zM27,21H28V22H27zM28,21H29V22H28zM30,21H31V22H30zM31,21H32V22H31zM32,21H33V22H32zM33,21H34V22H33zM2,22H3V23H2zM3,22H4V23H3zM4,22H5V23H4zM5,22H6V23H5zM7,22H8V23H7zM8,22H9V23H8zM9,22H10V23H9zM10,22H11V23H10zM12,22H13V23H12zM19,22H20V23H19zM21,22H22V23H21zM22,22H23V23H22zM24,22H25V23H24zM26,22H27V23H26zM27,22H28V23H27zM29,22H30V23H29zM30,22H31V23H30zM31,22H32V23H31zM33,22H34V23H33zM2,23H3V24H2zM4,23H5V24H4zM5,23H6V24H5zM6,23H7V24H6zM13,23H14V24H13zM16,23H17V24H16zM17,23H18V24H17zM19,23H20V24H19zM20,23H21V24H20zM21,23H22V24H21zM24,23H25V24H24zM25,23H26V24H25zM27,23H28V24H27zM30,23H31V24H30zM2,24H3V25H2zM5,24H6V25H5zM6,24H7V25H6zM8,24H9V25H8zM10,24H11V25H10zM13,24H14V25H13zM14,24H15V25H14zM16,24H17V25H16zM17,24H18V25H17zM20,24H21V25H20zM22,24H23V25H22zM23,24H24V25H23zM24,24H25V25H24zM28,24H29V25H28zM31,24H32V25H31zM32,24H33V25H32zM33,24H34V25H33zM2,25H3V26H2zM4,25H5V26H4zM5,25H6V26H5zM6,25H7V26H6zM9,25H10V26H9zM14,25H15V26H14zM18,25H19V26H18zM20,25H21V26H20zM22,25H23V26H22zM26,25H27V26H26zM30,25H31V26H30zM31,25H32V26H31zM32,25H33V26H32zM34,25H35V26H34zM2,26H3V27H2zM3,26H4V27H3zM5,26H6V27H5zM6,26H7V27H6zM7,26H8V27H7zM8,26H9V27H8zM10,26H11V27H10zM12,26H13V27H12zM16,26H17V27H16zM17,26H18V27H17zM18,26H19V27H18zM21,26H22V27H21zM22,26H23V27H22zM26,26H27V27H26zM27,26H28V27H27zM28,26H29V27H28zM29,26H30V27H29zM30,26H31V27H30zM10,27H11V28H10zM15,27H16V28H15zM17,27H18V28H17zM21,27H22V28H21zM22,27H23V28H22zM26,27H27V28H26zM30,27H31V28H30zM32,27H33V28H32zM34,27H35V28H34zM2,28H3V29H2zM3,28H4V29H3zM4,28H5V29H4zM5,28H6V29H5zM6,28H7V29H6zM7,28H8V29H7zM8,28H9V29H8zM11,28H12V29H11zM13,28H14V29H13zM15,28H16V29H15zM17,28H18V29H17zM22,28H23V29H22zM25,28H26V29H25zM26,28H27V29H26zM28,28H29V29H28zM30,28H31V29H30zM32,28H33V29H32zM33,28H34V29H33zM2,29H3V30H2zM8,29H9V30H8zM14,29H15V30H14zM15,29H16V30H15zM17,29H18V30H17zM18,29H19V30H18zM20,29H21V30H20zM21,29H22V30H21zM25,29H26V30H25zM26,29H27V30H26zM30,29H31V30H30zM31,29H32V30H31zM32,29H33V30H32zM2,30H3V31H2zM4,30H5V31H4zM5,30H6V31H5zM6,30H7V31H6zM8,30H9V31H8zM13,30H14V31H13zM14,30H15V31H14zM15,30H16V31H15zM17,30H18V31H17zM18,30H19V31H18zM19,30H20V31H19zM21,30H22V31H21zM24,30H25V31H24zM26,30H27V31H26zM27,30H28V31H27zM28,30H29V31H28zM29,30H30V31H29zM30,30H31V31H30zM31,30H32V31H31zM2,31H3V32H2zM4,31H5V32H4zM5,31H6V32H5zM6,31H7V32H6zM8,31H9V32H8zM11,31H12V32H11zM13,31H14V32H13zM16,31H17V32H16zM17,31H18V32H17zM18,31H19V32H18zM20,31H21V32H20zM21,31H22V32H21zM22,31H23V32H22zM25,31H26V32H25zM26,31H27V32H26zM27,31H28V32H27zM29,31H30V32H29zM30,31H31V32H30zM31,31H32V32H31zM32,31H33V32H32zM33,31H34V32H33zM34,31H35V32H34zM2,32H3V33H2zM4,32H5V33H4zM5,32H6V33H5zM6,32H7V33H6zM8,32H9V33H8zM12,32H13V33H12zM13,32H14V33H13zM17,32H18V33H17zM19,32H20V33H19zM21,32H22V33H21zM24,32H25V33H24zM25,32H26V33H25zM26,32H27V33H26zM27,32H28V33H27zM29,32H30V33H29zM30,32H31V33H30zM31,32H32V33H31zM32,32H33V33H32zM33,32H34V33H33zM34,32H35V33H34zM2,33H3V34H2zM8,33H9V34H8zM11,33H12V34H11zM13,33H14V34H13zM15,33H16V34H15zM16,33H17V34H16zM24,33H25V34H24zM27,33H28V34H27zM29,33H30V34H29zM30,33H31V34H30zM31,33H32V34H31zM32,33H33V34H32zM2,34H3V35H2zM3,34H4V35H3zM4,34H5V35H4zM5,34H6V35H5zM6,34H7V35H6zM7,34H8V35H7zM8,34H9V35H8zM10,34H11V35H10zM11,34H12V35H11zM13,34H14V35H13zM15,34H16V35H15zM19,34H20V35H19zM21,34H22V35H21zM24,34H25V35H24zM25,34H26V35H25zM26,34H27V35H26zM28,34H29V35H28zM29,34H30V35H29zM31,34H32V35H31zM33,34H34V35H33z" fill="#0e3b2e"/></svg>
+          <figcaption>Scan to open</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+
+</section>
+<section class="slide hadith-slide" data-slide="6" data-notes="Pause on this. He longed for people he had not met. That includes these children. Keep it warm, not heavy.">
+
+  <div class="hadith-head">
+    <div class="eyebrow"><span class="when">5:25</span> Hadith in pictures</div>
+    <div class="which">Hadith 4 of 5 · He missed you</div>
+  </div>
+  <div class="hadith-body">
+    <figure class="hero-pic"><img src="img/h4.jpg" alt="Children walking at dusk from an older riverside settlement toward a lit modern mosque city under a starry sky."></figure>
+    <div class="hadith-copy">
+      <h1>Our brothers yet to come</h1>
+      <div class="quotes">
+        <p class="said">The Prophet, peace be upon him, said:</p>
+        <blockquote class="quote"><p>I wish we could see our brothers. You are my companions; our brothers are those who have not come yet.</p><div class="src">Sahih Muslim 249</div></blockquote>
+      </div>
+      <div class="walk-cta">
+        <a class="pill" href="https://hady-dotcom.github.io/reality-movies/society/hadith/4/" target="_blank" rel="noopener"><svg class="icon"><use href="#i-ext"/></svg> Open the walk</a>
+        <figure class="qr-box">
+          <svg class="qr-svg" viewBox="0 0 37 37" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="QR code"><rect width="100%" height="100%" fill="#fff"/><path d="M2,2H3V3H2zM3,2H4V3H3zM4,2H5V3H4zM5,2H6V3H5zM6,2H7V3H6zM7,2H8V3H7zM8,2H9V3H8zM12,2H13V3H12zM13,2H14V3H13zM15,2H16V3H15zM16,2H17V3H16zM18,2H19V3H18zM20,2H21V3H20zM24,2H25V3H24zM28,2H29V3H28zM29,2H30V3H29zM30,2H31V3H30zM31,2H32V3H31zM32,2H33V3H32zM33,2H34V3H33zM34,2H35V3H34zM2,3H3V4H2zM8,3H9V4H8zM10,3H11V4H10zM11,3H12V4H11zM13,3H14V4H13zM16,3H17V4H16zM18,3H19V4H18zM19,3H20V4H19zM22,3H23V4H22zM23,3H24V4H23zM24,3H25V4H24zM28,3H29V4H28zM34,3H35V4H34zM2,4H3V5H2zM4,4H5V5H4zM5,4H6V5H5zM6,4H7V5H6zM8,4H9V5H8zM10,4H11V5H10zM11,4H12V5H11zM14,4H15V5H14zM18,4H19V5H18zM21,4H22V5H21zM22,4H23V5H22zM23,4H24V5H23zM24,4H25V5H24zM28,4H29V5H28zM30,4H31V5H30zM31,4H32V5H31zM32,4H33V5H32zM34,4H35V5H34zM2,5H3V6H2zM4,5H5V6H4zM5,5H6V6H5zM6,5H7V6H6zM8,5H9V6H8zM10,5H11V6H10zM11,5H12V6H11zM13,5H14V6H13zM14,5H15V6H14zM15,5H16V6H15zM16,5H17V6H16zM17,5H18V6H17zM19,5H20V6H19zM22,5H23V6H22zM23,5H24V6H23zM25,5H26V6H25zM26,5H27V6H26zM28,5H29V6H28zM30,5H31V6H30zM31,5H32V6H31zM32,5H33V6H32zM34,5H35V6H34zM2,6H3V7H2zM4,6H5V7H4zM5,6H6V7H5zM6,6H7V7H6zM8,6H9V7H8zM12,6H13V7H12zM14,6H15V7H14zM15,6H16V7H15zM19,6H20V7H19zM20,6H21V7H20zM21,6H22V7H21zM23,6H24V7H23zM24,6H25V7H24zM25,6H26V7H25zM26,6H27V7H26zM28,6H29V7H28zM30,6H31V7H30zM31,6H32V7H31zM32,6H33V7H32zM34,6H35V7H34zM2,7H3V8H2zM8,7H9V8H8zM14,7H15V8H14zM15,7H16V8H15zM16,7H17V8H16zM18,7H19V8H18zM20,7H21V8H20zM22,7H23V8H22zM24,7H25V8H24zM28,7H29V8H28zM34,7H35V8H34zM2,8H3V9H2zM3,8H4V9H3zM4,8H5V9H4zM5,8H6V9H5zM6,8H7V9H6zM7,8H8V9H7zM8,8H9V9H8zM10,8H11V9H10zM12,8H13V9H12zM14,8H15V9H14zM16,8H17V9H16zM18,8H19V9H18zM20,8H21V9H20zM22,8H23V9H22zM24,8H25V9H24zM26,8H27V9H26zM28,8H29V9H28zM29,8H30V9H29zM30,8H31V9H30zM31,8H32V9H31zM32,8H33V9H32zM33,8H34V9H33zM34,8H35V9H34zM10,9H11V10H10zM11,9H12V10H11zM14,9H15V10H14zM16,9H17V10H16zM17,9H18V10H17zM18,9H19V10H18zM25,9H26V10H25zM26,9H27V10H26zM2,10H3V11H2zM8,10H9V11H8zM10,10H11V11H10zM13,10H14V11H13zM14,10H15V11H14zM15,10H16V11H15zM16,10H17V11H16zM19,10H20V11H19zM21,10H22V11H21zM24,10H25V11H24zM26,10H27V11H26zM27,10H28V11H27zM28,10H29V11H28zM31,10H32V11H31zM32,10H33V11H32zM33,10H34V11H33zM6,11H7V12H6zM7,11H8V12H7zM9,11H10V12H9zM10,11H11V12H10zM12,11H13V12H12zM15,11H16V12H15zM17,11H18V12H17zM19,11H20V12H19zM21,11H22V12H21zM24,11H25V12H24zM25,11H26V12H25zM26,11H27V12H26zM30,11H31V12H30zM31,11H32V12H31zM32,11H33V12H32zM4,12H5V13H4zM5,12H6V13H5zM8,12H9V13H8zM10,12H11V13H10zM11,12H12V13H11zM12,12H13V13H12zM15,12H16V13H15zM16,12H17V13H16zM17,12H18V13H17zM18,12H19V13H18zM20,12H21V13H20zM27,12H28V13H27zM28,12H29V13H28zM30,12H31V13H30zM32,12H33V13H32zM33,12H34V13H33zM4,13H5V14H4zM5,13H6V14H5zM9,13H10V14H9zM13,13H14V14H13zM14,13H15V14H14zM16,13H17V14H16zM20,13H21V14H20zM21,13H22V14H21zM22,13H23V14H22zM24,13H25V14H24zM26,13H27V14H26zM27,13H28V14H27zM29,13H30V14H29zM30,13H31V14H30zM31,13H32V14H31zM32,13H33V14H32zM33,13H34V14H33zM7,14H8V15H7zM8,14H9V15H8zM9,14H10V15H9zM11,14H12V15H11zM12,14H13V15H12zM13,14H14V15H13zM14,14H15V15H14zM15,14H16V15H15zM16,14H17V15H16zM18,14H19V15H18zM28,14H29V15H28zM29,14H30V15H29zM33,14H34V15H33zM34,14H35V15H34zM2,15H3V16H2zM7,15H8V16H7zM10,15H11V16H10zM12,15H13V16H12zM15,15H16V16H15zM17,15H18V16H17zM20,15H21V16H20zM21,15H22V16H21zM22,15H23V16H22zM23,15H24V16H23zM25,15H26V16H25zM28,15H29V16H28zM29,15H30V16H29zM31,15H32V16H31zM33,15H34V16H33zM34,15H35V16H34zM3,16H4V17H3zM4,16H5V17H4zM5,16H6V17H5zM6,16H7V17H6zM7,16H8V17H7zM8,16H9V17H8zM10,16H11V17H10zM11,16H12V17H11zM13,16H14V17H13zM14,16H15V17H14zM15,16H16V17H15zM17,16H18V17H17zM24,16H25V17H24zM27,16H28V17H27zM28,16H29V17H28zM32,16H33V17H32zM33,16H34V17H33zM2,17H3V18H2zM6,17H7V18H6zM10,17H11V18H10zM11,17H12V18H11zM13,17H14V18H13zM18,17H19V18H18zM20,17H21V18H20zM27,17H28V18H27zM29,17H30V18H29zM31,17H32V18H31zM32,17H33V18H32zM34,17H35V18H34zM4,18H5V19H4zM6,18H7V19H6zM8,18H9V19H8zM9,18H10V19H9zM10,18H11V19H10zM11,18H12V19H11zM12,18H13V19H12zM19,18H20V19H19zM24,18H25V19H24zM27,18H28V19H27zM29,18H30V19H29zM30,18H31V19H30zM34,18H35V19H34zM2,19H3V20H2zM3,19H4V20H3zM5,19H6V20H5zM6,19H7V20H6zM7,19H8V20H7zM11,19H12V20H11zM15,19H16V20H15zM16,19H17V20H16zM17,19H18V20H17zM18,19H19V20H18zM20,19H21V20H20zM21,19H22V20H21zM23,19H24V20H23zM24,19H25V20H24zM25,19H26V20H25zM28,19H29V20H28zM31,19H32V20H31zM32,19H33V20H32zM34,19H35V20H34zM2,20H3V21H2zM4,20H5V21H4zM8,20H9V21H8zM9,20H10V21H9zM11,20H12V21H11zM13,20H14V21H13zM15,20H16V21H15zM16,20H17V21H16zM17,20H18V21H17zM18,20H19V21H18zM19,20H20V21H19zM20,20H21V21H20zM21,20H22V21H21zM25,20H26V21H25zM26,20H27V21H26zM29,20H30V21H29zM31,20H32V21H31zM32,20H33V21H32zM34,20H35V21H34zM2,21H3V22H2zM3,21H4V22H3zM6,21H7V22H6zM10,21H11V22H10zM14,21H15V22H14zM17,21H18V22H17zM18,21H19V22H18zM22,21H23V22H22zM24,21H25V22H24zM27,21H28V22H27zM28,21H29V22H28zM30,21H31V22H30zM31,21H32V22H31zM32,21H33V22H32zM33,21H34V22H33zM2,22H3V23H2zM3,22H4V23H3zM4,22H5V23H4zM6,22H7V23H6zM8,22H9V23H8zM9,22H10V23H9zM10,22H11V23H10zM11,22H12V23H11zM12,22H13V23H12zM16,22H17V23H16zM19,22H20V23H19zM21,22H22V23H21zM22,22H23V23H22zM24,22H25V23H24zM26,22H27V23H26zM27,22H28V23H27zM29,22H30V23H29zM30,22H31V23H30zM31,22H32V23H31zM33,22H34V23H33zM2,23H3V24H2zM3,23H4V24H3zM6,23H7V24H6zM7,23H8V24H7zM14,23H15V24H14zM17,23H18V24H17zM19,23H20V24H19zM20,23H21V24H20zM21,23H22V24H21zM24,23H25V24H24zM25,23H26V24H25zM27,23H28V24H27zM30,23H31V24H30zM2,24H3V25H2zM4,24H5V25H4zM6,24H7V25H6zM8,24H9V25H8zM16,24H17V25H16zM17,24H18V25H17zM20,24H21V25H20zM22,24H23V25H22zM23,24H24V25H23zM24,24H25V25H24zM28,24H29V25H28zM31,24H32V25H31zM32,24H33V25H32zM33,24H34V25H33zM2,25H3V26H2zM5,25H6V26H5zM6,25H7V26H6zM18,25H19V26H18zM20,25H21V26H20zM22,25H23V26H22zM26,25H27V26H26zM30,25H31V26H30zM31,25H32V26H31zM32,25H33V26H32zM34,25H35V26H34zM2,26H3V27H2zM3,26H4V27H3zM4,26H5V27H4zM5,26H6V27H5zM6,26H7V27H6zM7,26H8V27H7zM8,26H9V27H8zM10,26H11V27H10zM12,26H13V27H12zM16,26H17V27H16zM17,26H18V27H17zM18,26H19V27H18zM21,26H22V27H21zM22,26H23V27H22zM26,26H27V27H26zM27,26H28V27H27zM28,26H29V27H28zM29,26H30V27H29zM30,26H31V27H30zM10,27H11V28H10zM11,27H12V28H11zM15,27H16V28H15zM17,27H18V28H17zM21,27H22V28H21zM22,27H23V28H22zM26,27H27V28H26zM30,27H31V28H30zM32,27H33V28H32zM34,27H35V28H34zM2,28H3V29H2zM3,28H4V29H3zM4,28H5V29H4zM5,28H6V29H5zM6,28H7V29H6zM7,28H8V29H7zM8,28H9V29H8zM12,28H13V29H12zM13,28H14V29H13zM15,28H16V29H15zM17,28H18V29H17zM22,28H23V29H22zM25,28H26V29H25zM26,28H27V29H26zM28,28H29V29H28zM30,28H31V29H30zM32,28H33V29H32zM33,28H34V29H33zM2,29H3V30H2zM8,29H9V30H8zM12,29H13V30H12zM14,29H15V30H14zM17,29H18V30H17zM18,29H19V30H18zM20,29H21V30H20zM21,29H22V30H21zM25,29H26V30H25zM26,29H27V30H26zM30,29H31V30H30zM31,29H32V30H31zM32,29H33V30H32zM2,30H3V31H2zM4,30H5V31H4zM5,30H6V31H5zM6,30H7V31H6zM8,30H9V31H8zM11,30H12V31H11zM12,30H13V31H12zM13,30H14V31H13zM14,30H15V31H14zM16,30H17V31H16zM17,30H18V31H17zM18,30H19V31H18zM19,30H20V31H19zM21,30H22V31H21zM24,30H25V31H24zM26,30H27V31H26zM27,30H28V31H27zM28,30H29V31H28zM29,30H30V31H29zM30,30H31V31H30zM31,30H32V31H31zM2,31H3V32H2zM4,31H5V32H4zM5,31H6V32H5zM6,31H7V32H6zM8,31H9V32H8zM11,31H12V32H11zM12,31H13V32H12zM17,31H18V32H17zM18,31H19V32H18zM20,31H21V32H20zM21,31H22V32H21zM22,31H23V32H22zM25,31H26V32H25zM26,31H27V32H26zM27,31H28V32H27zM29,31H30V32H29zM30,31H31V32H30zM31,31H32V32H31zM32,31H33V32H32zM33,31H34V32H33zM34,31H35V32H34zM2,32H3V33H2zM4,32H5V33H4zM5,32H6V33H5zM6,32H7V33H6zM8,32H9V33H8zM12,32H13V33H12zM17,32H18V33H17zM19,32H20V33H19zM21,32H22V33H21zM24,32H25V33H24zM25,32H26V33H25zM26,32H27V33H26zM27,32H28V33H27zM29,32H30V33H29zM30,32H31V33H30zM31,32H32V33H31zM32,32H33V33H32zM33,32H34V33H33zM34,32H35V33H34zM2,33H3V34H2zM8,33H9V34H8zM11,33H12V34H11zM14,33H15V34H14zM15,33H16V34H15zM16,33H17V34H16zM24,33H25V34H24zM27,33H28V34H27zM29,33H30V34H29zM30,33H31V34H30zM31,33H32V34H31zM32,33H33V34H32zM2,34H3V35H2zM3,34H4V35H3zM4,34H5V35H4zM5,34H6V35H5zM6,34H7V35H6zM7,34H8V35H7zM8,34H9V35H8zM10,34H11V35H10zM11,34H12V35H11zM13,34H14V35H13zM15,34H16V35H15zM19,34H20V35H19zM21,34H22V35H21zM24,34H25V35H24zM25,34H26V35H25zM26,34H27V35H26zM28,34H29V35H28zM29,34H30V35H29zM31,34H32V35H31zM33,34H34V35H33z" fill="#0e3b2e"/></svg>
+          <figcaption>Scan to open</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+
+</section>
+<section class="slide hadith-slide" data-slide="7" data-notes="Do not make them feel small. The point is mercy: even a little, done sincerely, counts. One good thing in a hard moment is still a good thing.">
+
+  <div class="hadith-head">
+    <div class="eyebrow"><span class="when">5:25</span> Hadith in pictures</div>
+    <div class="which">Hadith 5 of 5 · Do what you can</div>
+  </div>
+  <div class="hadith-body">
+    <figure class="hero-pic"><img src="img/h5.jpg" alt="A child crouches on a wet city street at night and cups a small light, while people stream past in a blur."></figure>
+    <div class="hadith-copy">
+      <h1>One tenth</h1>
+      <div class="quotes">
+        <p class="said">The Prophet, peace be upon him, said:</p>
+        <blockquote class="quote"><p>A time will come when whoever acts on a tenth of what he is commanded will be saved.</p><div class="src">Jami' at-Tirmidhi 2267</div></blockquote>
+      </div>
+      <div class="walk-cta">
+        <a class="pill" href="https://hady-dotcom.github.io/reality-movies/society/hadith/5/" target="_blank" rel="noopener"><svg class="icon"><use href="#i-ext"/></svg> Open the walk</a>
+        <figure class="qr-box">
+          <svg class="qr-svg" viewBox="0 0 37 37" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="QR code"><rect width="100%" height="100%" fill="#fff"/><path d="M2,2H3V3H2zM3,2H4V3H3zM4,2H5V3H4zM5,2H6V3H5zM6,2H7V3H6zM7,2H8V3H7zM8,2H9V3H8zM10,2H11V3H10zM12,2H13V3H12zM13,2H14V3H13zM15,2H16V3H15zM16,2H17V3H16zM18,2H19V3H18zM20,2H21V3H20zM24,2H25V3H24zM28,2H29V3H28zM29,2H30V3H29zM30,2H31V3H30zM31,2H32V3H31zM32,2H33V3H32zM33,2H34V3H33zM34,2H35V3H34zM2,3H3V4H2zM8,3H9V4H8zM13,3H14V4H13zM14,3H15V4H14zM16,3H17V4H16zM18,3H19V4H18zM19,3H20V4H19zM20,3H21V4H20zM22,3H23V4H22zM23,3H24V4H23zM24,3H25V4H24zM26,3H27V4H26zM28,3H29V4H28zM34,3H35V4H34zM2,4H3V5H2zM4,4H5V5H4zM5,4H6V5H5zM6,4H7V5H6zM8,4H9V5H8zM10,4H11V5H10zM11,4H12V5H11zM12,4H13V5H12zM13,4H14V5H13zM14,4H15V5H14zM15,4H16V5H15zM19,4H20V5H19zM23,4H24V5H23zM25,4H26V5H25zM28,4H29V5H28zM30,4H31V5H30zM31,4H32V5H31zM32,4H33V5H32zM34,4H35V5H34zM2,5H3V6H2zM4,5H5V6H4zM5,5H6V6H5zM6,5H7V6H6zM8,5H9V6H8zM12,5H13V6H12zM13,5H14V6H13zM14,5H15V6H14zM15,5H16V6H15zM17,5H18V6H17zM18,5H19V6H18zM19,5H20V6H19zM20,5H21V6H20zM23,5H24V6H23zM24,5H25V6H24zM25,5H26V6H25zM28,5H29V6H28zM30,5H31V6H30zM31,5H32V6H31zM32,5H33V6H32zM34,5H35V6H34zM2,6H3V7H2zM4,6H5V7H4zM5,6H6V7H5zM6,6H7V7H6zM8,6H9V7H8zM14,6H15V7H14zM16,6H17V7H16zM18,6H19V7H18zM20,6H21V7H20zM22,6H23V7H22zM23,6H24V7H23zM26,6H27V7H26zM28,6H29V7H28zM30,6H31V7H30zM31,6H32V7H31zM32,6H33V7H32zM34,6H35V7H34zM2,7H3V8H2zM8,7H9V8H8zM10,7H11V8H10zM15,7H16V8H15zM16,7H17V8H16zM18,7H19V8H18zM22,7H23V8H22zM24,7H25V8H24zM26,7H27V8H26zM28,7H29V8H28zM34,7H35V8H34zM2,8H3V9H2zM3,8H4V9H3zM4,8H5V9H4zM5,8H6V9H5zM6,8H7V9H6zM7,8H8V9H7zM8,8H9V9H8zM10,8H11V9H10zM12,8H13V9H12zM14,8H15V9H14zM16,8H17V9H16zM18,8H19V9H18zM20,8H21V9H20zM22,8H23V9H22zM24,8H25V9H24zM26,8H27V9H26zM28,8H29V9H28zM29,8H30V9H29zM30,8H31V9H30zM31,8H32V9H31zM32,8H33V9H32zM33,8H34V9H33zM34,8H35V9H34zM11,9H12V10H11zM16,9H17V10H16zM17,9H18V10H17zM18,9H19V10H18zM20,9H21V10H20zM25,9H26V10H25zM2,10H3V11H2zM4,10H5V11H4zM8,10H9V11H8zM9,10H10V11H9zM12,10H13V11H12zM13,10H14V11H13zM14,10H15V11H14zM18,10H19V11H18zM22,10H23V11H22zM25,10H26V11H25zM26,10H27V11H26zM29,10H30V11H29zM32,10H33V11H32zM34,10H35V11H34zM2,11H3V12H2zM4,11H5V12H4zM7,11H8V12H7zM9,11H10V12H9zM14,11H15V12H14zM15,11H16V12H15zM16,11H17V12H16zM17,11H18V12H17zM18,11H19V12H18zM19,11H20V12H19zM20,11H21V12H20zM21,11H22V12H21zM22,11H23V12H22zM25,11H26V12H25zM28,11H29V12H28zM31,11H32V12H31zM34,11H35V12H34zM2,12H3V13H2zM5,12H6V13H5zM6,12H7V13H6zM7,12H8V13H7zM8,12H9V13H8zM9,12H10V13H9zM12,12H13V13H12zM13,12H14V13H13zM17,12H18V13H17zM19,12H20V13H19zM20,12H21V13H20zM21,12H22V13H21zM22,12H23V13H22zM24,12H25V13H24zM25,12H26V13H25zM31,12H32V13H31zM32,12H33V13H32zM34,12H35V13H34zM4,13H5V14H4zM5,13H6V14H5zM9,13H10V14H9zM13,13H14V14H13zM16,13H17V14H16zM21,13H22V14H21zM22,13H23V14H22zM24,13H25V14H24zM27,13H28V14H27zM29,13H30V14H29zM30,13H31V14H30zM31,13H32V14H31zM33,13H34V14H33zM3,14H4V15H3zM5,14H6V15H5zM6,14H7V15H6zM8,14H9V15H8zM9,14H10V15H9zM10,14H11V15H10zM11,14H12V15H11zM12,14H13V15H12zM13,14H14V15H13zM14,14H15V15H14zM15,14H16V15H15zM16,14H17V15H16zM18,14H19V15H18zM28,14H29V15H28zM29,14H30V15H29zM33,14H34V15H33zM34,14H35V15H34zM4,15H5V16H4zM5,15H6V16H5zM9,15H10V16H9zM10,15H11V16H10zM14,15H15V16H14zM15,15H16V16H15zM17,15H18V16H17zM21,15H22V16H21zM22,15H23V16H22zM23,15H24V16H23zM25,15H26V16H25zM26,15H27V16H26zM28,15H29V16H28zM29,15H30V16H29zM31,15H32V16H31zM32,15H33V16H32zM33,15H34V16H33zM34,15H35V16H34zM4,16H5V17H4zM5,16H6V17H5zM8,16H9V17H8zM9,16H10V17H9zM11,16H12V17H11zM12,16H13V17H12zM16,16H17V17H16zM17,16H18V17H17zM18,16H19V17H18zM19,16H20V17H19zM21,16H22V17H21zM22,16H23V17H22zM25,16H26V17H25zM30,16H31V17H30zM31,16H32V17H31zM32,16H33V17H32zM34,16H35V17H34zM4,17H5V18H4zM5,17H6V18H5zM11,17H12V18H11zM12,17H13V18H12zM16,17H17V18H16zM22,17H23V18H22zM24,17H25V18H24zM26,17H27V18H26zM27,17H28V18H27zM28,17H29V18H28zM29,17H30V18H29zM30,17H31V18H30zM31,17H32V18H31zM3,18H4V19H3zM4,18H5V19H4zM7,18H8V19H7zM8,18H9V19H8zM9,18H10V19H9zM11,18H12V19H11zM13,18H14V19H13zM15,18H16V19H15zM16,18H17V19H16zM18,18H19V19H18zM21,18H22V19H21zM22,18H23V19H22zM25,18H26V19H25zM28,18H29V19H28zM29,18H30V19H29zM31,18H32V19H31zM33,18H34V19H33zM2,19H3V20H2zM3,19H4V20H3zM5,19H6V20H5zM6,19H7V20H6zM7,19H8V20H7zM11,19H12V20H11zM14,19H15V20H14zM15,19H16V20H15zM16,19H17V20H16zM17,19H18V20H17zM18,19H19V20H18zM21,19H22V20H21zM23,19H24V20H23zM24,19H25V20H24zM25,19H26V20H25zM26,19H27V20H26zM28,19H29V20H28zM31,19H32V20H31zM34,19H35V20H34zM3,20H4V21H3zM4,20H5V21H4zM6,20H7V21H6zM7,20H8V21H7zM8,20H9V21H8zM9,20H10V21H9zM13,20H14V21H13zM15,20H16V21H15zM17,20H18V21H17zM18,20H19V21H18zM19,20H20V21H19zM20,20H21V21H20zM21,20H22V21H21zM25,20H26V21H25zM26,20H27V21H26zM29,20H30V21H29zM31,20H32V21H31zM32,20H33V21H32zM34,20H35V21H34zM2,21H3V22H2zM3,21H4V22H3zM10,21H11V22H10zM12,21H13V22H12zM17,21H18V22H17zM18,21H19V22H18zM20,21H21V22H20zM22,21H23V22H22zM24,21H25V22H24zM26,21H27V22H26zM27,21H28V22H27zM28,21H29V22H28zM30,21H31V22H30zM31,21H32V22H31zM33,21H34V22H33zM2,22H3V23H2zM3,22H4V23H3zM6,22H7V23H6zM8,22H9V23H8zM10,22H11V23H10zM12,22H13V23H12zM13,22H14V23H13zM15,22H16V23H15zM18,22H19V23H18zM25,22H26V23H25zM26,22H27V23H26zM28,22H29V23H28zM29,22H30V23H29zM34,22H35V23H34zM5,23H6V24H5zM7,23H8V24H7zM10,23H11V24H10zM12,23H13V24H12zM14,23H15V24H14zM16,23H17V24H16zM17,23H18V24H17zM18,23H19V24H18zM19,23H20V24H19zM21,23H22V24H21zM22,23H23V24H22zM25,23H26V24H25zM26,23H27V24H26zM27,23H28V24H27zM28,23H29V24H28zM32,23H33V24H32zM34,23H35V24H34zM2,24H3V25H2zM3,24H4V25H3zM5,24H6V25H5zM7,24H8V25H7zM8,24H9V25H8zM9,24H10V25H9zM12,24H13V25H12zM15,24H16V25H15zM17,24H18V25H17zM18,24H19V25H18zM19,24H20V25H19zM20,24H21V25H20zM21,24H22V25H21zM23,24H24V25H23zM25,24H26V25H25zM27,24H28V25H27zM30,24H31V25H30zM32,24H33V25H32zM34,24H35V25H34zM6,25H7V26H6zM9,25H10V26H9zM18,25H19V26H18zM22,25H23V26H22zM30,25H31V26H30zM31,25H32V26H31zM34,25H35V26H34zM2,26H3V27H2zM3,26H4V27H3zM4,26H5V27H4zM5,26H6V27H5zM6,26H7V27H6zM7,26H8V27H7zM8,26H9V27H8zM9,26H10V27H9zM10,26H11V27H10zM12,26H13V27H12zM13,26H14V27H13zM16,26H17V27H16zM17,26H18V27H17zM18,26H19V27H18zM21,26H22V27H21zM22,26H23V27H22zM26,26H27V27H26zM27,26H28V27H27zM28,26H29V27H28zM29,26H30V27H29zM30,26H31V27H30zM10,27H11V28H10zM11,27H12V28H11zM14,27H15V28H14zM17,27H18V28H17zM20,27H21V28H20zM21,27H22V28H21zM22,27H23V28H22zM26,27H27V28H26zM30,27H31V28H30zM34,27H35V28H34zM2,28H3V29H2zM3,28H4V29H3zM4,28H5V29H4zM5,28H6V29H5zM6,28H7V29H6zM7,28H8V29H7zM8,28H9V29H8zM10,28H11V29H10zM12,28H13V29H12zM15,28H16V29H15zM16,28H17V29H16zM17,28H18V29H17zM18,28H19V29H18zM19,28H20V29H19zM21,28H22V29H21zM24,28H25V29H24zM26,28H27V29H26zM28,28H29V29H28zM30,28H31V29H30zM31,28H32V29H31zM32,28H33V29H32zM34,28H35V29H34zM2,29H3V30H2zM8,29H9V30H8zM11,29H12V30H11zM15,29H16V30H15zM17,29H18V30H17zM21,29H22V30H21zM22,29H23V30H22zM24,29H25V30H24zM25,29H26V30H25zM26,29H27V30H26zM30,29H31V30H30zM31,29H32V30H31zM34,29H35V30H34zM2,30H3V31H2zM4,30H5V31H4zM5,30H6V31H5zM6,30H7V31H6zM8,30H9V31H8zM12,30H13V31H12zM15,30H16V31H15zM17,30H18V31H17zM22,30H23V31H22zM25,30H26V31H25zM26,30H27V31H26zM27,30H28V31H27zM28,30H29V31H28zM29,30H30V31H29zM30,30H31V31H30zM33,30H34V31H33zM34,30H35V31H34zM2,31H3V32H2zM4,31H5V32H4zM5,31H6V32H5zM6,31H7V32H6zM8,31H9V32H8zM11,31H12V32H11zM12,31H13V32H12zM13,31H14V32H13zM17,31H18V32H17zM18,31H19V32H18zM21,31H22V32H21zM22,31H23V32H22zM25,31H26V32H25zM27,31H28V32H27zM29,31H30V32H29zM30,31H31V32H30zM31,31H32V32H31zM33,31H34V32H33zM34,31H35V32H34zM2,32H3V33H2zM4,32H5V33H4zM5,32H6V33H5zM6,32H7V33H6zM8,32H9V33H8zM10,32H11V33H10zM12,32H13V33H12zM13,32H14V33H13zM17,32H18V33H17zM19,32H20V33H19zM21,32H22V33H21zM24,32H25V33H24zM25,32H26V33H25zM26,32H27V33H26zM27,32H28V33H27zM29,32H30V33H29zM30,32H31V33H30zM31,32H32V33H31zM32,32H33V33H32zM33,32H34V33H33zM34,32H35V33H34zM2,33H3V34H2zM8,33H9V34H8zM11,33H12V34H11zM13,33H14V34H13zM15,33H16V34H15zM16,33H17V34H16zM20,33H21V34H20zM24,33H25V34H24zM26,33H27V34H26zM27,33H28V34H27zM29,33H30V34H29zM30,33H31V34H30zM31,33H32V34H31zM2,34H3V35H2zM3,34H4V35H3zM4,34H5V35H4zM5,34H6V35H5zM6,34H7V35H6zM7,34H8V35H7zM8,34H9V35H8zM10,34H11V35H10zM11,34H12V35H11zM12,34H13V35H12zM13,34H14V35H13zM16,34H17V35H16zM18,34H19V35H18zM22,34H23V35H22zM26,34H27V35H26zM27,34H28V35H27zM29,34H30V35H29zM30,34H31V35H30zM34,34H35V35H34z" fill="#0e3b2e"/></svg>
+          <figcaption>Scan to open</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+
+</section>
+<section class="slide " data-slide="8" data-notes="Hand out the plain cards. Read the four prompts aloud. First fill: anything good they have already noticed. Helpers encourage the younger ones. Each good card will add a dollar for the mosque — you can mention that now, and again at 6:20.">
+
+  <div class="eyebrow"><span class="when">5:40</span> Compliment cards</div>
+  <h1>Write the good you saw</h1>
+  <p class="lede">A compliment card is for good you actually noticed in someone here. Use these four prompts. Helpers will hand out the cards.</p>
+  <div class="prompts">
+    <article class="card prompt"><div class="qn">1</div><h3>What I saw</h3><p>Who was it, and what did they do?</p></article>
+    <article class="card prompt"><div class="qn">2</div><h3>Why I liked it</h3><p>What made it careful, kind, or done properly?</p></article>
+    <article class="card prompt"><div class="qn">3</div><h3>It reminded me</h3><p>What came to mind as you watched?</p></article>
+    <article class="card prompt"><div class="qn">4</div><h3>Hadith</h3><p>Which of tonight's five does it sit with?</p></article>
+  </div>
+  <p class="linkback">Fill your first card now. We will fill more after we play and look.</p>
+
+</section>
+<section class="slide " data-slide="9" data-notes="Adults set out the games and chess boards. Explain both halves: play, and walk around looking for good. Tap-in: wander for five minutes, see what people are doing, fill a card, earn more for the mosque. Kids may start their own little games — we want to trust you. Parents may come to you at any point to talk about the idea. This is hadith 1 and 2 in action.">
+
+  <div class="eyebrow"><span class="when">5:50 · 30 minutes</span> Activity</div>
+  <h1>Play and look for the good</h1>
+  <p class="lede">Card games, chess and board games around the room. Adults, please help get the games ready.</p>
+  <div class="two">
+    <article class="card panel">
+      <h3><svg class="icon"><use href="#i-play"/></svg> Play</h3>
+      <p>Part of the time, you play. Sit down, join a game, enjoy it.</p>
+      <p class="hint">You can start your own little game too. We want to trust you.</p>
+    </article>
+    <article class="card panel">
+      <h3><svg class="icon"><use href="#i-look"/></svg> Look for the good</h3>
+      <p>Part of the time, walk around. Look for something good you can say about someone. It goes on a compliment card.</p>
+      <p class="hint"><strong>Tap in:</strong> wander for five minutes, see what people are doing, fill a card, and earn more for the mosque.</p>
+      <div class="timer compact" id="timer-tapin" data-seconds="300">
+        <div class="t-lbl">Tap in</div>
+        <div class="t-time">5:00</div>
+        <div class="t-bar"><span></span></div>
+        <div class="t-actions">
+          <button type="button" class="go t-start">Start</button>
+          <button type="button" class="t-reset">Reset</button>
+          <button type="button" class="t-minus" hidden>-1</button>
+          <button type="button" class="t-plus" hidden>+1</button>
+        </div>
+      </div>
+    </article>
+  </div>
+  <div class="trust">
+    <div class="card"><span class="mark" style="display:none"></span><p><strong>Parents.</strong> Come to Leon at any point if you want to talk about the idea.</p></div>
+    <div class="card"><p class="linkback" style="text-align:left;margin:0">This is Hadith 1 and Hadith 2, lived out: spot excellence, and show mercy and respect.</p></div>
+  </div>
+  <div class="hbits">
+    <article class="card hbit">
+      <p>Whoever believes in Allah and the Last Day, let him say good or stay silent.</p>
+      <div class="src">The Prophet, peace be upon him. Sahih al-Bukhari 6018, Sahih Muslim 47</div>
+    </article>
+    <article class="card hbit">
+      <p>A good word is charity.</p>
+      <div class="src">The Prophet, peace be upon him. Sahih al-Bukhari 2989, Sahih Muslim 1009</div>
+    </article>
+    <article class="card hbit">
+      <p>Faith has seventy-odd branches. Saying something good about your brother is part of that faith.</p>
+      <div class="src">Sahih Muslim 35, and what we practise tonight</div>
+    </article>
+  </div>
+
+</section>
+<section class="slide " data-slide="10" data-notes="Everyone stops. Ask them to think again, closer to the hadith. Show the example card (tap to open). Start the five-minute timer. Adjust if they need more or less. Collect the cards. One dollar per good card for the mosque. Use +1 as cards come in, or add them up at the end.">
+
+  <div class="eyebrow"><span class="when">6:20</span> Compliment cards</div>
+  <h1>Card fill, round two</h1>
+  <p class="lede">Everyone stops. Think again, closer to the hadith. Use the same four prompts. Cards will be collected. Another dollar goes to the mosque for every good card.</p>
+  <div class="fill-grid">
+    <button type="button" class="example-card" id="open-example" aria-haspopup="dialog">
+      <div class="tag">Example · tap to open</div>
+      <h3>A compliment card</h3>
+      <p class="preview">What I saw: someone stacked every chair neatly after the game when nobody asked.</p>
+      <p class="preview">Why I liked it: they did it properly, not quickly.</p>
+      <div class="tap">Open the full example</div>
+    </button>
+    <div class="timer" id="timer-fill" data-seconds="300">
+      <div class="t-lbl">Writing time</div>
+      <div class="t-time">5:00</div>
+      <div class="t-bar"><span></span></div>
+      <div class="t-actions">
+        <button type="button" class="t-minus" aria-label="One minute less">−1 min</button>
+        <button type="button" class="go t-start">Start</button>
+        <button type="button" class="t-plus" aria-label="One minute more">+1 min</button>
+        <button type="button" class="t-reset">Reset</button>
+      </div>
+    </div>
+    <div class="card cards-count">
+      <div class="lbl" style="font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)">Good cards</div>
+      <div class="num" id="card-num">0</div>
+      <div class="sub">One dollar each, for the mosque</div>
+      <div class="mini-row">
+        <button type="button" class="plus" id="card-plus">Add 1</button>
+        <button type="button" class="plus" id="card-minus" style="background:#f2f2f7;color:var(--ink)">Undo</button>
+      </div>
+    </div>
+  </div>
+
+</section>
+<section class="slide " data-slide="11" data-notes="Remind them what a play is. Groups of 4–6, mix ages, one adult helper each. Enter the number of groups and show the numbers. Five minutes to plan, two minutes to perform. Costumes and props are allowed. No one plays the Prophet, peace be upon him, or the companions: tell it through a narrator, or set it today. Point to the five scene prompts. Start the planning timer.">
+
+  <div class="eyebrow"><span class="when">6:30</span> Plays</div>
+  <h1>Act it out</h1>
+  <p class="lede">A play is a short scene with a beginning, a turn, and a lesson. Five minutes to plan. Two minutes to perform.</p>
+  <div class="plays">
+    <div class="card how">
+      <ol>
+        <li><strong>Get into groups of 4 to 6.</strong> Mix ages. An adult helper with each group.</li>
+        <li><strong>Pick one hadith</strong> from tonight, or use a prompt below.</li>
+        <li><strong>Choose roles:</strong> a narrator, the characters, and the person who spots the good.</li>
+        <li><strong>Three parts:</strong> the moment, the turn, the lesson.</li>
+        <li>Costumes and props are welcome.</li>
+      </ol>
+      <div class="warn">No one plays the Prophet, peace be upon him, or the companions. Tell it through a narrator, or set the scene today.</div>
+    </div>
+    <div class="tools">
+      <div class="card picker">
+        <div class="lbl">How many groups?</div>
+        <div class="stepper">
+          <button type="button" id="g-minus" aria-label="Fewer groups">−</button>
+          <div class="n" id="g-num">12</div>
+          <button type="button" id="g-plus" aria-label="More groups">+</button>
+        </div>
+        <div class="groups" id="g-grid" aria-live="polite"></div>
+      </div>
+      <div class="timer" id="timer-plan" data-seconds="300">
+        <div class="t-lbl">Planning time</div>
+        <div class="t-time">5:00</div>
+        <div class="t-bar"><span></span></div>
+        <div class="t-actions">
+          <button type="button" class="t-minus">−1 min</button>
+          <button type="button" class="go t-start">Start</button>
+          <button type="button" class="t-plus">+1 min</button>
+          <button type="button" class="t-reset">Reset</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="scenes">
+    <article class="card scene"><div class="hn">Hadith 1</div><p>A job is done in a rush. Someone goes back and does it properly — even the chairs, even the shoes.</p></article>
+    <article class="card scene"><div class="hn">Hadith 2</div><p>A younger child is struggling. An older one helps, kindly, without showing off.</p></article>
+    <article class="card scene"><div class="hn">Hadith 3</div><p>Someone treats a prayer or a duty lightly, then goes back and does it as it should be done.</p></article>
+    <article class="card scene"><div class="hn">Hadith 4</div><p>A new child is at the mosque and nobody has greeted them. Someone notices, and walks over.</p></article>
+    <article class="card scene"><div class="hn">Hadith 5</div><p>It is a hard moment, and they cannot do everything. They still do one good thing, carefully.</p></article>
+  </div>
+
+</section>
+<section class="slide " data-slide="12" data-notes="Thank them. Show the mosque total (dhikr count and good cards). Ask the children: go and tell your parents what you liked. Ask the parents to come back to you. Point to the QR so they can walk the five hadith again this week.">
+
+  <div class="close-grid">
+    <div class="close-left">
+      <div class="eyebrow"><span class="when">Close</span> Salahin</div>
+      <h1>Thank you</h1>
+      <p class="lede">Go and tell your parents what you liked. Parents, please come back to us.</p>
+      <div class="totals">
+        <article class="card total">
+          <div class="num" id="close-zikr">0</div>
+          <div class="lbl">Said in dhikr. A donation for every 100.</div>
+        </article>
+        <article class="card total">
+          <div class="num" id="close-cards">$0</div>
+          <div class="lbl">From good cards, for the mosque.</div>
+        </article>
+      </div>
+      <p class="blessing">May Allah accept it from us.</p>
+    </div>
+    <figure class="close-qr">
+      <img src="img/index-qr.png" width="624" height="624" alt="QR code to open Hadith in pictures">
+      <p><strong>Walk the hadith again this week.</strong> This opens all five walks, to share with your family.</p>
+    </figure>
+  </div>
+
+</section>
+  </div>
+  <nav class="bar" aria-label="Slideshow">
+    <div class="brand">Salahin</div>
+    <button type="button" class="nav-btn" id="btn-back"><svg class="icon"><use href="#i-chev-l"/></svg> Back</button>
+    <div class="dots" id="dots" aria-hidden="true"></div>
+    <div class="pos" id="pos">1 / 12</div>
+    <button type="button" class="nav-btn ghost" id="btn-notes" aria-pressed="false">Notes</button>
+    <button type="button" class="nav-btn primary" id="btn-next">Next <svg class="icon"><use href="#i-chev-r"/></svg></button>
+  </nav>
+</div>
+<aside class="notes" id="notes" role="note">
+  <h3>Presenter notes</h3>
+  <p id="notes-body"></p>
+</aside>
+<dialog class="ex" id="ex-dialog" aria-labelledby="ex-title">
+  <div class="ex-paper">
+    <header>
+      <h2 id="ex-title">A compliment card</h2>
+      <button type="button" class="x" id="ex-close" aria-label="Close">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg>
+      </button>
+    </header>
+    <div class="field"><div class="k">What I saw</div><div class="v">Someone stacked every chair neatly after the game when nobody asked.</div></div>
+    <div class="field"><div class="k">Why I liked it</div><div class="v">They did it properly, not quickly.</div></div>
+    <div class="field"><div class="k">It reminded me</div><div class="v">Allah sees the job even when no one else does.</div></div>
+    <div class="field"><div class="k">Hadith</div><div class="v">1. Allah has prescribed excellence in all things.</div></div>
+  </div>
+</dialog>
+<script>
+(function () {
+  const slides = Array.from(document.querySelectorAll(".slide"));
+  const n = slides.length;
+  const back = document.getElementById("btn-back");
+  const next = document.getElementById("btn-next");
+  const pos = document.getElementById("pos");
+  const dots = document.getElementById("dots");
+  const notesEl = document.getElementById("notes");
+  const notesBody = document.getElementById("notes-body");
+  const notesBtn = document.getElementById("btn-notes");
+  let i = 0;
+
+  dots.innerHTML = slides.map(() => "<b></b>").join("");
+  const dotEls = Array.from(dots.children);
+
+  function show(k, push) {
+    i = Math.max(0, Math.min(n - 1, k));
+    slides.forEach((s, j) => s.classList.toggle("on", j === i));
+    dotEls.forEach((d, j) => d.classList.toggle("on", j === i));
+    back.disabled = i === 0;
+    next.disabled = i === n - 1;
+    pos.textContent = (i + 1) + " / " + n;
+    notesBody.textContent = slides[i].dataset.notes || "";
+    if (push !== false) {
+      const hash = "#" + (i + 1);
+      if (location.hash !== hash) history.replaceState(null, "", hash);
+    }
+    const on = document.querySelector(".slide.on");
+    if (on) on.closest(".slides").scrollTop = 0;
+  }
+
+  function parseHash() {
+    const m = location.hash.match(/^#(\d+)/);
+    return m ? parseInt(m[1], 10) - 1 : 0;
+  }
+
+  back.addEventListener("click", () => show(i - 1));
+  next.addEventListener("click", () => show(i + 1));
+  notesBtn.addEventListener("click", () => {
+    notesEl.classList.toggle("show");
+    notesBtn.setAttribute("aria-pressed", notesEl.classList.contains("show"));
+  });
+  window.addEventListener("hashchange", () => show(parseHash(), false));
+
+  // Keyboard
+  document.addEventListener("keydown", (e) => {
+    const tag = (e.target && e.target.tagName) || "";
+    const typing = tag === "INPUT" || tag === "TEXTAREA";
+    const dlg = document.getElementById("ex-dialog");
+    if (e.key === "Escape") {
+      if (dlg && dlg.open) { dlg.close(); e.preventDefault(); return; }
+      if (notesEl.classList.contains("show")) { notesEl.classList.remove("show"); notesBtn.setAttribute("aria-pressed", "false"); e.preventDefault(); }
+      return;
+    }
+    if (typing || (dlg && dlg.open)) return;
+    if (e.key === "ArrowRight" || e.key === "PageDown" || e.key === "ArrowDown") { show(i + 1); e.preventDefault(); }
+    else if (e.key === "ArrowLeft" || e.key === "PageUp" || e.key === "ArrowUp") { show(i - 1); e.preventDefault(); }
+    else if (e.key === "Home") { show(0); e.preventDefault(); }
+    else if (e.key === "End") { show(n - 1); e.preventDefault(); }
+    else if (e.key === "n" || e.key === "N") { notesBtn.click(); e.preventDefault(); }
+    else if (e.key === " ") {
+      const t = slides[i].querySelector(".timer");
+      if (t) { const b = t.querySelector(".t-start"); if (b) b.click(); e.preventDefault(); }
+    }
+  });
+
+  // Swipe
+  const root = document.querySelector(".slides");
+  let x0 = null, y0 = null, t0 = 0;
+  root.addEventListener("touchstart", (e) => {
+    const el = e.target;
+    if (el.closest && el.closest("button, a, input, dialog, .timer, .picker, .example-card, .qr-box")) { x0 = null; return; }
+    const t = e.changedTouches[0];
+    x0 = t.clientX; y0 = t.clientY; t0 = Date.now();
+  }, { passive: true });
+  root.addEventListener("touchend", (e) => {
+    if (x0 == null) return;
+    const t = e.changedTouches[0];
+    const dx = t.clientX - x0, dy = t.clientY - y0;
+    x0 = null;
+    if (Math.abs(dx) < 56 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+    if (Date.now() - t0 > 800) return;
+    if (dx < 0) show(i + 1); else show(i - 1);
+  });
+
+  // Storage helpers
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  };
+
+  // Zikr tally
+  let zikr = store.get("salahin-zikr", 0) || 0;
+  const zikrNum = document.getElementById("zikr-num");
+  const closeZikr = document.getElementById("close-zikr");
+  function paintZikr() {
+    const t = zikr.toLocaleString("en-US");
+    if (zikrNum) zikrNum.textContent = t;
+    if (closeZikr) closeZikr.textContent = t;
+  }
+  document.getElementById("zikr-plus").addEventListener("click", () => {
+    zikr += 100;
+    store.set("salahin-zikr", zikr);
+    paintZikr();
+  });
+
+  // Good cards
+  let cards = store.get("salahin-cards", 0) || 0;
+  const cardNum = document.getElementById("card-num");
+  const closeCards = document.getElementById("close-cards");
+  function paintCards() {
+    if (cardNum) cardNum.textContent = cards;
+    if (closeCards) closeCards.textContent = "$" + cards;
+  }
+  document.getElementById("card-plus").addEventListener("click", () => {
+    cards += 1; store.set("salahin-cards", cards); paintCards();
+  });
+  document.getElementById("card-minus").addEventListener("click", () => {
+    cards = Math.max(0, cards - 1); store.set("salahin-cards", cards); paintCards();
+  });
+  paintZikr();
+  paintCards();
+
+  // Timers
+  function makeTimer(root) {
+    let total = parseInt(root.dataset.seconds, 10) || 300;
+    let left = total, running = false, last = 0;
+    const timeEl = root.querySelector(".t-time");
+    const bar = root.querySelector(".t-bar span");
+    const startBtn = root.querySelector(".t-start");
+    function paint() {
+      const m = Math.floor(left / 60);
+      const s = Math.floor(left % 60);
+      timeEl.textContent = m + ":" + String(s).padStart(2, "0");
+      bar.style.width = (total ? (left / total) * 100 : 0) + "%";
+      root.classList.toggle("done", left <= 0);
+      startBtn.textContent = running ? "Pause" : (left <= 0 ? "Start" : (left < total ? "Resume" : "Start"));
+    }
+    function tick(ts) {
+      if (!running) return;
+      if (!last) last = ts;
+      const dt = Math.min(0.25, (ts - last) / 1000);
+      last = ts;
+      left = Math.max(0, left - dt);
+      paint();
+      if (left <= 0) { running = false; paint(); return; }
+      requestAnimationFrame(tick);
+    }
+    startBtn.addEventListener("click", () => {
+      if (left <= 0) { left = total; }
+      running = !running;
+      last = 0;
+      paint();
+      if (running) requestAnimationFrame(tick);
+    });
+    root.querySelector(".t-reset").addEventListener("click", () => {
+      running = false; left = total; paint();
+    });
+    root.querySelector(".t-minus").addEventListener("click", () => {
+      if (running) return;
+      total = Math.max(60, total - 60);
+      left = total;
+      root.dataset.seconds = total;
+      paint();
+    });
+    root.querySelector(".t-plus").addEventListener("click", () => {
+      if (running) return;
+      total = Math.min(15 * 60, total + 60);
+      left = total;
+      root.dataset.seconds = total;
+      paint();
+    });
+    paint();
+  }
+  document.querySelectorAll(".timer").forEach(makeTimer);
+
+  // Group picker
+  const gNum = document.getElementById("g-num");
+  const gGrid = document.getElementById("g-grid");
+  let groups = store.get("salahin-groups", 12) || 12;
+  function paintGroups() {
+    groups = Math.max(1, Math.min(30, groups));
+    gNum.textContent = groups;
+    gGrid.innerHTML = Array.from({ length: groups }, (_, k) => '<div class="gnum">' + (k + 1) + "</div>").join("");
+    store.set("salahin-groups", groups);
+  }
+  document.getElementById("g-minus").addEventListener("click", () => { groups--; paintGroups(); });
+  document.getElementById("g-plus").addEventListener("click", () => { groups++; paintGroups(); });
+  paintGroups();
+
+  // Example card dialog
+  const dlg = document.getElementById("ex-dialog");
+  document.getElementById("open-example").addEventListener("click", () => dlg.showModal());
+  document.getElementById("ex-close").addEventListener("click", () => dlg.close());
+  dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+
+  show(parseHash(), false);
+})();
+
+</script>
+</body>
+</html>

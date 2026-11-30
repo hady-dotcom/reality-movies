@@ -1,4 +1,4 @@
-// How the big ideas changed, 1980s to now: stops checked against era-layer.md (24 Nov 2026) and the linked sources.
+// How the big ideas changed, 1980s to now: stops checked against era-layer.md (24 Nov 2026; attachment and neurodiversity sources added 30 Nov 2026) and the linked sources.
 window.WALK={
  "title": "How the big ideas changed, 1980s to now",
  "intro": "Leon's reading: big ideas about the mind, learning and the news used to last a decade or so, and now shift every couple of years, while people still explain today with old ones. This walk takes 16 of those ideas from the 1980s to now: what people believed, what changed it, and what can fairly be said today.",
@@ -275,11 +275,11 @@ window.WALK={
    "k": "principle",
    "head": "A new lens: trauma, attachment, neurodiversity",
    "place": "Psychology",
-   "who": "PTSD in the diagnostic manual, 1980; the ACE study, 1998; autistic self-advocates, 1990s",
+   "who": "PTSD in the diagnostic manual, 1980; the ACE study, 1998; attachment research from Bowlby (1969) and Ainsworth (1978); autistic self-advocates, 1990s",
    "then": "In much late-1900s popular psychology, adult struggles were often read as personality, bad habits or private weakness. Post-traumatic stress disorder (PTSD) entered the American diagnostic manual only in 1980, at first for events 'outside the range of usual human experience'. Autism was widely framed as a disorder to be treated or mourned.",
-   "changed": "In 1998, the Adverse Childhood Experiences (ACE) study of 9,508 adults found that more than half reported at least one of seven kinds of childhood abuse or household dysfunction. People with four or more, compared with none, had 4- to 12-fold higher risks linked to alcoholism, drug abuse, depression and suicide attempts. Attachment research, begun by John Bowlby and Mary Ainsworth, moved into parenting culture, often simplified into 'secure, anxious, avoidant'. Autistic self-advocates, including Jim Sinclair's 1993 address 'Don't Mourn for Us', and the spread of the word 'neurodiversity' in the late 1990s, argued that some differences are types of mind to accept and support, not only deficits to cure.",
-   "now": "PTSD is an established diagnosis, and the ACE finding that early harm can echo in adult health has held up. But popular versions can over-filter the present: not every difficulty is trauma, attachment labels are often used as fixed types rather than patterns in a relationship, and how to honour neurodiversity without ignoring real disability and support needs is still debated.",
-   "verdict": "Held up (PTSD as a diagnosis; the ACE graded relationship); revised / still debated (how far to stretch trauma language, popular attachment types, and neurodiversity in policy).",
+   "changed": "In 1998, the Adverse Childhood Experiences (ACE) study of 9,508 adults found that more than half reported at least one of seven kinds of childhood abuse or household dysfunction. People with four or more, compared with none, had 4- to 12-fold higher risks linked to alcoholism, drug abuse, depression and suicide attempts. Attachment research, begun by John Bowlby (1969) and Mary Ainsworth's 'Strange Situation' studies (1978), showed that babies form patterns of attachment with the people who care for them. Mary Main and Judith Solomon later added a fourth pattern, 'disorganized'. In parenting culture it was often simplified into fixed types: 'secure, anxious, avoidant'. Autistic self-advocates, including Jim Sinclair's 1993 address 'Don't Mourn for Us', and the word 'neurodiversity', which appeared in print in 1998 (Harvey Blume in The Atlantic, and Judy Singer's thesis), argued that some differences are types of mind to accept and support, not only deficits to cure.",
+   "now": "PTSD is an established diagnosis, and the ACE finding that early harm can echo in adult health has held up. But popular versions can over-filter the present: not every difficulty is trauma, attachment labels are often used as fixed types rather than patterns in a relationship, whether the Strange Situation's norms hold across cultures is still argued, and how to honour neurodiversity without ignoring real disability and support needs is still debated.",
+   "verdict": "Held up (PTSD as a diagnosis; the ACE graded relationship; babies forming attachment patterns with carers); revised (attachment 'types' treated as fixed); still debated (how far to stretch trauma language, attachment norms across cultures, and neurodiversity in policy).",
    "oh": "This one is not a study that passed or failed. It is a change in the lens people use to explain a life.",
    "so": "So a new lens can free you from an old one, and then become a filter of its own if it is stretched too far.",
    "terms": [
@@ -292,11 +292,44 @@ window.WALK={
      "the idea that brains naturally differ, and some differences are ways of being, not only problems."
     ]
    ],
-   "thin": "The research behind this walk sources the PTSD history and the ACE study. The attachment and neurodiversity history in this stop is not separately sourced.",
    "src": "Matthew J. Friedman, 'PTSD History and Overview', US National Center for PTSD; Felitti, Anda and colleagues, the ACE study, 1998 (PubMed)",
    "url": "https://www.ptsd.va.gov/professional/treat/essentials/history_ptsd.asp",
    "url2": "https://pubmed.ncbi.nlm.nih.gov/9635069/",
-   "alt": "Painted quiet counselling room with two armchairs, a box of tissues, a glass of water, a plant and rain on the window"
+   "alt": "Painted quiet counselling room with two armchairs, a box of tissues, a glass of water, a plant and rain on the window",
+   "links": [
+    [
+     "see Bowlby, Attachment and Loss, 1969",
+     "https://archive.org/details/attachmentloss0001bowl"
+    ],
+    [
+     "see Ainsworth and colleagues, Patterns of Attachment, 1978",
+     "https://archive.org/details/patternsofattach0000unse"
+    ],
+    [
+     "see Duschinsky (2015) on Main and Solomon's 'disorganized' pattern",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC4321742/"
+    ],
+    [
+     "see van IJzendoorn and Kroonenberg (1988) on attachment across cultures",
+     "https://doi.org/10.1111/j.1467-8624.1988.tb03202.x"
+    ],
+    [
+     "see Rothbaum and colleagues (2000) on the US and Japan",
+     "https://doi.org/10.1037/0003-066x.55.10.1093"
+    ],
+    [
+     "see Jim Sinclair, 'Don't Mourn for Us', 1993",
+     "https://autismnetworkinternational.org/dont_mourn.html"
+    ],
+    [
+     "see Harvey Blume, The Atlantic, September 1998",
+     "https://www.theatlantic.com/magazine/archive/1998/09/neurodiversity/305909/"
+    ],
+    [
+     "see Botha and colleagues (2024): the idea was developed by many people together",
+     "https://journals.sagepub.com/doi/full/10.1177/13623613241237871"
+    ]
+   ]
   },
   {
    "y": "1984–2023",

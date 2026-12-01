@@ -1,0 +1,73 @@
+/* Live Chladni plate for the psychedelics walk prototype. House colours stay on the page; only the plate is dark. */
+:root{--k-debated:#a05a00;--k-frame:#5856d6}
+.k-debated,.tl b.debated{--k:var(--k-debated)}
+.k-frame,.tl b.frame{--k:var(--k-frame)}
+
+.hero.live{
+  aspect-ratio:auto;
+  background:#0a090c;
+  display:flex;
+  flex-direction:column;
+  box-shadow:var(--shadow),0 24px 60px rgba(10,9,12,.35);
+}
+.hero.live .plate-well{
+  position:relative;
+  aspect-ratio:1/1;
+  background:#07070a;
+}
+.hero.live canvas{
+  display:block;
+  width:100%;
+  height:100%;
+  animation:none;
+}
+.hero.live .yr{
+  position:static;
+  left:auto;
+  bottom:auto;
+  margin:0;
+  padding:14px 16px 0;
+  border-radius:0;
+  background:transparent;
+  -webkit-backdrop-filter:none;
+  backdrop-filter:none;
+  font-size:32px;
+  line-height:1;
+  color:rgba(245,236,220,.92);
+  text-shadow:none;
+}
+@media(min-width:900px){
+  .hero.live .yr{font-size:40px}
+}
+.hero.live .plate-note{
+  margin:0;
+  padding:8px 16px 14px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  font:var(--t-cap);
+  letter-spacing:.015em;
+  line-height:1.35;
+  color:rgba(245,236,220,.72);
+  text-align:center;
+  text-wrap:balance;
+}
+.hero.live .plate-ico{
+  width:16px;
+  height:16px;
+  flex:0 0 16px;
+  color:rgba(245,236,220,.62);
+}
+#stage>.hero.live{
+  margin-bottom:var(--s3);
+  margin-inline:auto;
+  width:min(100%,calc(100dvh - 32rem));
+  max-width:420px;
+}
+@media(min-width:900px){
+  #stage>.hero.live{width:min(100%,420px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero.live .yr{animation:none}
+}

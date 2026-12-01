@@ -629,12 +629,12 @@ window.WALK={
    ],
    "head": "The tech-conference poll",
    "place": "SIGGRAPH ’91, Las Vegas, Nevada (28 July to 2 August 1991)",
-   "who": "A computer columnist for the San Francisco Examiner, in later retellings by Rupert Sheldrake and Ralph Abraham. A name for the columnist, and a date for the column, rest on one Wikipedia mirror and are unconfirmed.",
+   "who": "Rupert Sheldrake, speaking at Esalen in 1991, and Ralph Abraham, writing in 2008, each retelling a story about a San Francisco Examiner computer columnist.",
    "then": "A GQ article had quoted Timothy Leary claiming that California’s computer revolution rested on psychedelics. Ralph Abraham later recalled that a woman who wrote a computer column for the San Francisco Examiner “didn’t believe” the claim and “set out to prove this story false.”",
-   "changed": "According to Abraham, she went to SIGGRAPH, the biggest computer-graphics conference in the world, and started asking at the airport. She asked one question: “Do you take psychedelics, and is this important in your work?” Everyone she asked said yes. The retellings disagree on the count: 118 people, all yes, according to Rupert Sheldrake, speaking at Esalen in 1991; 180, according to Abraham in 2008. Nobody in the sources for this walk says 400. A name for the columnist, and a date for the column, rest on one Wikipedia mirror and are unconfirmed. The original San Francisco Examiner column has not been read.",
-   "now": "This is a vivid story, and it shows how open parts of the computer-graphics world were about psychedelics in 1991. It is not evidence that psychedelics drove the technology. It was an informal poll by one reporter, not a random survey. The two retellings disagree on the count (118 or 180). The conference had 23,100 attendees, so even 180 people is under 1 percent of them. The original column has not been read. John Markoff, who spent years on this question, warns that “claiming cause-and-effect relationships is a very risky business.” He looked for a computing breakthrough that clearly came from an LSD experience and could not find one.",
+   "changed": "Sheldrake told an Esalen audience in 1991 that a San Francisco Examiner reporter had questioned people at a recent computer-graphics convention in Nevada, and that everyone she asked said they had taken psychedelics. Abraham wrote in 2008 that a woman who wrote a computer column for the Examiner went to SIGGRAPH, the biggest computer-graphics conference in the world, to disprove a claim that California’s computer-graphics work rested on psychedelics. He said she began asking at the airport: “Do you take psychedelics, and is this important in your work?” and that everyone she asked said yes. By the two tellers’ counts, that was over a hundred people.",
+   "now": "This is a vivid story, and it shows how open parts of the computer-graphics world were, in these later tellings, about psychedelics in 1991. It was an informal poll, not a random survey. The conference had 23,100 attendees, so even the larger of the two counts is under 1 percent of them. The story tells us what two later speakers said people at one conference answered. It does not, by itself, show that the drugs caused the technology. Markoff, who spent years on this question, warns that “claiming cause-and-effect relationships is a very risky business.”",
    "verdict": "Still debated. The poll is a story, not a measurement, and the causal claim is unproven.",
-   "thin": "Yes, strongly. Both accounts are second-hand, they give different numbers, and the original column was not read. The columnist’s name and the date come from a Wikipedia snapshot, not from the Examiner.",
+   "thin": "Yes, strongly. Second-hand accounts that disagree on the number.",
    "nums": [
     {
      "v": "118",
@@ -656,7 +656,7 @@ window.WALK={
     }
    ],
    "oh": "The reporter set out to disprove the claim, and every person she asked said yes.",
-   "so": "A hundred yeses from people at one party tell you about the party, not about what caused the inventions.",
+   "so": "Over a hundred yeses, in two later tellings, is a striking story about one conference. It is not a test of what caused the inventions.",
    "terms": [
     [
      "SIGGRAPH",

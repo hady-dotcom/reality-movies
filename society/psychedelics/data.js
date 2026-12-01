@@ -26,6 +26,10 @@ window.WALK={
   "shift": "something real remains, but the first or popular version was too strong",
   "debated": "too early or too mixed to call"
  },
+ "next": {
+  "href": "tree.html",
+  "label": "People tree: Who worked with whom"
+ },
  "endTitle": "Big claims, small trials",
  "endOh": "Of the 15 stops, 6 held up, 3 were revised and 6 are still debated. The history is solid. The medicine is still being tested.",
  "want": {

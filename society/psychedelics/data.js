@@ -72,7 +72,7 @@ window.WALK={
    "who": "Indigenous peoples of the Americas. Modern work by H. R. El-Seedi and colleagues (2005) and Melanie Miller and colleagues (2019).",
    "then": "Long before laboratories, people in the Americas used certain plants and mushrooms in healing and religious rites. Peyote, a small cactus, contains mescaline. Some mushrooms contain psilocybin. Ayahuasca is a brew whose two main ingredients are DMT and harmine, from different plants. Much of what outsiders knew came from Spanish colonial writers, who saw these rites as the devil’s work and tried to stamp them out.",
    "changed": "Chemistry made the history testable. In 2005, two peyote buttons from a museum collection, thought to come from Shumla Cave No. 5 on the Rio Grande in Texas, were radiocarbon-dated to about 3780 to 3660 BC and still contained mescaline. The authors called them the oldest plant drug ever to yield its main active compound on analysis. In 2019, a leather ritual bundle from a rock shelter in southwestern Bolivia, dated to about AD 1000, held traces of DMT, harmine, bufotenine and cocaine. It was the first known ritual object to hold both main ingredients of ayahuasca. In Mexico, Aztec sources called the sacred mushrooms teonanácatl. Carved “mushroom stones” in Guatemala, El Salvador and southern Mexico have been dated by archaeologists to before 500 BC.",
-   "now": "Ritual use of these plants in the Americas is old and well documented. The peyote and bundle findings are chemical evidence, not guesswork. Two cautions apply. A single bundle does not show how ayahuasca was brewed or how widely it was used 1,000 years ago. And the link between the mushroom stones and mushroom rites is an interpretation, made most strongly by R. Gordon Wasson. Hofmann called it “quite convincing,” but it is not proven.",
+   "now": "Ritual use of these plants in the Americas is old and well documented. The peyote and bundle findings are chemical evidence, not guesswork. Two cautions apply. A single bundle does not show how ayahuasca was brewed or how widely it was used 1,000 years ago. And the link between the mushroom stones and mushroom rites is an interpretation, made most strongly by R. Gordon Wasson. Hofmann called it “quite convincing,” but it is not proven. Painted Mixtec books are stronger evidence on this point than the stones: the Codex Vindobonensis (plate 24) shows figures with mushrooms in a ritual scene.",
    "verdict": "Held up (old ritual use in the Americas). The note is that the details are uneven: the chemistry is strong, while the meaning of the mushroom stones is an inference.",
    "thin": "Partly. The mushroom-stone interpretation, and anything about how common these practices were.",
    "nums": [
@@ -101,13 +101,17 @@ window.WALK={
      "a family of plant chemicals that includes mescaline, caffeine and nicotine."
     ]
    ],
-   "src": "El-Seedi and colleagues, Journal of Ethnopharmacology, 2005; Miller and colleagues, PNAS, 2019; Hofmann, LSD: My Problem Child, 1980",
+   "src": "El-Seedi and colleagues, Journal of Ethnopharmacology, 2005; Miller and colleagues, PNAS, 2019; Hofmann, LSD: My Problem Child, 1980; Osiris González Romero, Harvard CSWR, 9 October 2024",
    "url": "https://pubmed.ncbi.nlm.nih.gov/15990261/",
    "url2": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6561276/",
    "links": [
     [
      "see Hofmann on teonanácatl and the mushroom stones",
      "https://maps.org/images/pdf/books/lsdmyproblemchild.pdf"
+    ],
+    [
+     "see González Romero on the Mixtec Codex Vindobonensis, plate 24",
+     "https://cswr.hds.harvard.edu/news/2024/10/ritual-and-religious-uses-psilocybe-mushrooms-mesoamerica"
     ]
    ]
   },
@@ -206,7 +210,7 @@ window.WALK={
    "head": "Psychiatry’s great hope",
    "place": "Switzerland; Weyburn, Saskatchewan; New York",
    "who": "Werner A. Stoll; Sandoz; Humphry Osmond and Abram Hoffer",
-   "then": "In 1947 Werner Stoll, a Zurich psychiatrist, published the first study of LSD in people. Sandoz then sent LSD, under the trade name Delysid, free to qualified researchers around the world. It was offered for two uses: helping patients bring up buried feelings in therapy, and letting psychiatrists briefly experience a “model psychosis” so they could understand their patients. In Saskatchewan, Osmond and Hoffer reasoned that an LSD experience might work like “hitting bottom” for people with alcoholism. Between 1954 and 1960 they treated about 2,000 people with alcoholism. In 1957, at a New York Academy of Sciences meeting, Osmond introduced the word “psychedelic,” meaning “mind-manifesting.”",
+   "then": "In 1947 Werner Stoll, a Zurich psychiatrist, published the first study of LSD in people. Sandoz then sent LSD, under the trade name Delysid, free to qualified researchers around the world. It was offered for two uses: helping patients bring up buried feelings in therapy, and letting psychiatrists briefly experience a “model psychosis” so they could understand their patients. In Saskatchewan, Osmond and Hoffer reasoned that an LSD experience might work like “hitting bottom” for people with alcoholism. Between 1954 and 1960 they treated about 2,000 people with alcoholism. In a letter to Aldous Huxley dated 15 March 1956, Osmond argued that “psychotomimetic” was a poor name for these drugs. Huxley wrote back on 30 March suggesting “phanerothyme,” with the rhyme “To make this trivial world sublime, take half a gramme of phanerothyme.” Osmond answered with “psychedelic,” meaning “mind-manifesting,” and his own rhyme: “To fathom Hell or soar angelic, just take a pinch of psychedelic.” He then introduced the word in public at a 1957 New York Academy of Sciences meeting.",
    "changed": "The early reports were striking. A 2024 New York Academy of Sciences history says the Saskatchewan team reported that 40 to 45 percent of those treated did not return to drinking after a year. But the studies were mostly not controlled trials. The historian Erika Dyck shows that critics challenged the researchers to run trials with proper controls, and that the treatment “failed to satisfy current medical methodology.” In 2012, Teri Krebs and Pål-Ørjan Johansen pooled the six randomised controlled trials they could find from that era, with 536 participants in all. They found a real benefit on alcohol misuse: the odds of improvement were about twice as high with LSD.",
    "now": "The hope was not empty. Even the better-designed old trials show a signal. But the first claims were bigger than the methods could support, and the old trials are small by today’s standards. Treating addiction with psychedelics is being studied again.",
    "verdict": "Revised. Something real remains, but the early enthusiasm outran the evidence.",
@@ -232,7 +236,7 @@ window.WALK={
      "thin": "uncontrolled reports"
     }
    ],
-   "oh": "The word “psychedelic” was coined at a scientific meeting, not at a rock concert.",
+   "oh": "The word “psychedelic” was first proposed in letters in 1956, then introduced at a scientific meeting, not at a rock concert.",
    "so": "Hopeful results without a fair comparison group are a starting point, not a finding.",
    "terms": [
     [
@@ -244,13 +248,25 @@ window.WALK={
      "a study that pools the results of several earlier studies."
     ]
    ],
-   "src": "Erika Dyck, Social History of Medicine, 2006; Krebs and Johansen, Journal of Psychopharmacology, 2012; New York Academy of Sciences, 4 April 2024; BMJ obituary of Humphry Osmond",
+   "src": "Erika Dyck, Social History of Medicine, 2006; Krebs and Johansen, Journal of Psychopharmacology, 2012; New York Academy of Sciences, 4 April 2024; Charlie Williams, review of Psychedelic Prophets, History of the Human Sciences, 27 September 2021; Huxley letter of 30 March 1956, reprinted in Moksha (High Times, 27 July 2020); BMJ obituary of Humphry Osmond",
    "url": "https://maps.org/research-archive/w3pb/2005/2005_Dyck_22866_1.pdf",
    "url2": "https://pubmed.ncbi.nlm.nih.gov/22406913/",
    "links": [
     [
      "see the origin of the word “psychedelic”",
      "https://www.nyas.org/ideas-insights/blog/the-origin-of-the-term-psychedelic/"
+    ],
+    [
+     "see the review of the Huxley–Osmond letters",
+     "https://www.histhum.com/review-psychedelic-prophets/"
+    ],
+    [
+     "see Huxley’s 30 March 1956 letter, reprinted in Moksha",
+     "https://hightimes.com/culture/high-times-greats-moksha-aldous-huxley/"
+    ],
+    [
+     "see the BMJ essay on the word “psychedelic”",
+     "https://www.bmj.com/content/392/bmj.s548"
     ],
     [
      "see the BMJ obituary of Osmond",
@@ -528,11 +544,17 @@ window.WALK={
    "place": "United States",
    "who": "Rick Doblin and MAPS; Rick Strassman at the University of New Mexico",
    "then": "After the ban, mainstream science mostly treated psychedelics as dangers or relics of the 1960s. Research with people nearly stopped.",
-   "changed": "A few people kept the door ajar. MAPS says Rick Doblin and colleagues went to court to stop the U.S. Drug Enforcement Administration from putting MDMA in Schedule I. The judge recommended keeping therapeutic use legal, but the DEA rejected that. Doblin founded MAPS, the Multidisciplinary Association for Psychedelic Studies, in 1986 to fund research anyway. In 1990, Rick Strassman began what he describes as “the first new human research with psychedelic, or hallucinogenic, drugs in the United States in over 20 years”: a double-blind, placebo-controlled study of DMT in volunteers. It was published in 1994 and ended in 1995.",
+   "changed": "A few people kept the door ajar. On 31 May 1985 the U.S. Drug Enforcement Administration issued an emergency order placing MDMA in Schedule I, effective 1 July 1985. On 22 May 1986, Administrative Law Judge Francis L. Young recommended that MDMA be placed in Schedule III, which would have allowed medical use. The DEA did not follow that recommendation. On 18 September 1987, in Grinspoon v. DEA, a federal appeals court vacated the DEA’s Schedule I rule and sent the question back. Rick Doblin founded MAPS, the Multidisciplinary Association for Psychedelic Studies, in 1986 to fund research anyway. In 1990, Rick Strassman began what he describes as “the first new human research with psychedelic, or hallucinogenic, drugs in the United States in over 20 years”: a double-blind, placebo-controlled study of DMT in volunteers. It was published in 1994 and ended in 1995.",
    "now": "The freeze was real, and it lasted about a generation. The work of this period was small, but it kept the methods and the regulatory paths alive for the revival.",
    "verdict": "Held up.",
-   "thin": "Partly. “First in over 20 years” is Strassman’s own claim and was not checked independently. The year of the MDMA scheduling was not confirmed in this walk’s research.",
+   "thin": "Partly. “First in over 20 years” is Strassman’s own claim and was not checked independently.",
    "nums": [
+    {
+     "v": "31 May 1985",
+     "label": "DEA emergency Schedule I order, effective 1 July 1985",
+     "src": "DEA orange book, 50 FR 23118",
+     "url": "https://www.deadiversion.usdoj.gov/schedules/orangebook/b_sched_chron.pdf"
+    },
     {
      "v": "1986",
      "label": "MAPS founded",
@@ -558,11 +580,25 @@ window.WALK={
      "an organisation that does not run for profit and is often funded by donations."
     ]
    ],
-   "src": "MAPS, “About MAPS”; Rick Strassman, “DMT: The Spirit Molecule” (author’s page); Strassman and Qualls, Archives of General Psychiatry, 1994",
+   "src": "DEA, Lists of Scheduling Actions (orange book); Francis L. Young, MDMA Scheduling opinion, 22 May 1986; Grinspoon v. DEA, 828 F.2d 881 (1st Cir. 18 September 1987); MAPS, “About MAPS”; Rick Strassman, “DMT: The Spirit Molecule” (author’s page); Strassman and Qualls, Archives of General Psychiatry, 1994",
    "url": "https://maps.org/about-maps/",
    "url2": "https://www.rickstrassman.com/publications/the-spirit-molecule/",
    "url3": "https://pubmed.ncbi.nlm.nih.gov/8297216/",
-   "l3": "see the 1994 DMT paper"
+   "l3": "see the 1994 DMT paper",
+   "links": [
+    [
+     "see the DEA list of scheduling actions (31 May 1985 order, effective 1 July 1985)",
+     "https://www.deadiversion.usdoj.gov/schedules/orangebook/b_sched_chron.pdf"
+    ],
+    [
+     "see Judge Young’s 22 May 1986 opinion",
+     "https://maps.org/wp-content/uploads/1988/11/0112.pdf"
+    ],
+    [
+     "see Grinspoon v. DEA, 18 September 1987",
+     "https://law.justia.com/cases/federal/appellate-courts/F2/828/881/368975/"
+    ]
+   ]
   },
   {
    "y": "1991",
@@ -743,7 +779,7 @@ window.WALK={
    "place": "United States",
    "who": "MAPS and its company, MAPS PBC, later Lykos Therapeutics and now Resilient Pharmaceuticals; the FDA",
    "then": "MDMA-assisted therapy for post-traumatic stress disorder (PTSD) was the field’s front-runner. The FDA gave it “breakthrough therapy” status in 2017, based on early trials.",
-   "changed": "Two phase 3 trials reported large benefits over placebo with the same therapy: 90 people in 2021 and 104 people in 2023. Then the problems came. A 2024 review by the Institute for Clinical and Economic Review found the public evidence insufficient. It raised concerns that therapists had encouraged favourable reports and discouraged negative ones. In June 2024 an FDA advisory committee voted 10 to 1 that the data did not show the benefits outweighed the risks. The panel was concerned that MDMA’s effects made it nearly impossible to “blind” participants to whether they had received the drug. On 9 August 2024, the FDA declined to approve the treatment and asked for another trial. The next day, the journal Psychopharmacology retracted three earlier papers. The editors cited “protocol violations amounting to unethical conduct” at one study site and said the authors knew of the violations and did not disclose them to the journal. The company had already acknowledged that a participant in one of its phase 2 trials was sexually abused by her therapists. In August 2026, trade press reported that Resilient refiled its application without a new phase 3 trial. That resubmission is trade-press only: MAPS confirmed the report; the company has not commented publicly.",
+   "changed": "Two phase 3 trials reported large benefits over placebo with the same therapy: 90 people in 2021 and 104 people in 2023. Then the problems came. A 2024 review by the Institute for Clinical and Economic Review found the public evidence insufficient. It raised concerns that therapists had encouraged favourable reports and discouraged negative ones. In June 2024 an FDA advisory committee voted 9 to 2 that the available data did not show the drug was effective, and 10 to 1 that the data did not show the benefits outweighed the risks. The panel was concerned that MDMA’s effects made it nearly impossible to “blind” participants to whether they had received the drug. On 9 August 2024, the FDA declined to approve the treatment and asked for another trial. The next day, the journal Psychopharmacology retracted three earlier papers. The editors cited “protocol violations amounting to unethical conduct” at one study site and said the authors knew of the violations and did not disclose them to the journal. The company had already acknowledged that a participant in one of its phase 2 trials was sexually abused by her therapists. In August 2026, trade press reported that Resilient refiled its application without a new phase 3 trial. That resubmission is trade-press only: MAPS confirmed the report; the company has not commented publicly.",
    "now": "The trial results looked strong on paper, but the regulator did not trust them enough to approve. The concerns were broken blinding, missing safety data and misconduct at one site. As of 30 November 2026, the FDA has approved no psychedelic or MDMA medicine, and no MDMA medicine is approved in the U.S. No decision date on the refiled application has been made public. The August 2026 resubmission is trade-press only.",
    "verdict": "Still debated.",
    "thin": "No for the 2024 events. The August 2026 refiling rests on trade-press reporting from anonymous sources, confirmed by MAPS but not by the company.",
@@ -755,10 +791,16 @@ window.WALK={
      "url": "https://www.nature.com/articles/s41591-021-01336-3"
     },
     {
+     "v": "9 to 2",
+     "label": "the FDA advisory committee vote that the data did not show the drug was effective",
+     "src": "FDA PDAC minutes, 4 June 2024",
+     "url": "https://www.fda.gov/media/180463/download"
+    },
+    {
      "v": "10 to 1",
-     "label": "the FDA advisory committee vote against",
-     "src": "Science, 12 August 2024",
-     "url": "https://www.science.org/content/article/fda-rejected-mdma-assisted-ptsd-therapy-other-psychedelics-firms-intend-avoid-fate"
+     "label": "the vote that the benefits did not outweigh the risks",
+     "src": "FDA PDAC minutes, 4 June 2024",
+     "url": "https://www.fda.gov/media/180463/download"
     },
     {
      "v": "3",
@@ -779,10 +821,14 @@ window.WALK={
      "when a journal withdraws a published paper because it can no longer be trusted."
     ]
    ],
-   "src": "Mitchell and colleagues, Nature Medicine, 2021 and 2023; Kai Kupferschmidt, Science, 12 August 2024; Psychopharmacology retraction note, 10 August 2024; MAPS, 10 August 2026; Psychedelic Alpha, 12 August 2026",
+   "src": "Mitchell and colleagues, Nature Medicine, 2021 and 2023; FDA Psychopharmacologic Drugs Advisory Committee minutes, 4 June 2024 (approved 26 July 2024); Kai Kupferschmidt, Science, 12 August 2024; Psychopharmacology retraction note, 10 August 2024; MAPS, 10 August 2026; Psychedelic Alpha, 12 August 2026",
    "url": "https://www.nature.com/articles/s41591-021-01336-3",
    "url2": "https://www.nature.com/articles/s41591-023-02565-4",
    "links": [
+    [
+     "see the FDA advisory committee minutes, 4 June 2024",
+     "https://www.fda.gov/media/180463/download"
+    ],
     [
      "see the Science report on the FDA decision",
      "https://www.science.org/content/article/fda-rejected-mdma-assisted-ptsd-therapy-other-psychedelics-firms-intend-avoid-fate"

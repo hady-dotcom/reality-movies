@@ -429,10 +429,10 @@ window.WALK={
    "place": "Menlo Park, California (International Foundation for Advanced Study, IFAS)",
    "who": "Myron Stolaroff, Willis Harman, James Fadiman and colleagues; Doug Engelbart and Stewart Brand among those who took part",
    "then": "A small group of engineers and researchers near Stanford believed LSD and mescaline could boost creative problem-solving. Through IFAS, they guided more than 300 mostly technical people, including engineers and architects, through sessions, according to the journalist John Markoff.",
-   "changed": "The best-known paper, published in 1966, studied 27 professional men: engineers, physicists, mathematicians, architects, a furniture designer and a commercial artist. Each had one session in a small group and worked on real problems from their jobs. The paper lists solutions that included a commercial building design and a chair design later accepted by the client or manufacturer. But the study had no comparison group and relied largely on what participants said. The authors themselves noted that a true double-blind design is hard, because people can tell whether they got a psychedelic. Markoff says the work stopped in 1966, when the drug was made illegal. In 2026 Markoff wrote that Engelbart took part only after he had already invented the mouse. In his words, “The causal arrow ran the wrong way.”",
-   "now": "This is the root of Silicon Valley’s belief that psychedelics fuel innovation. The 1966 study is an interesting pilot, not proof. Modern controlled tests of creativity claims are few, and the research behind this walk found none that settles the question.",
+   "changed": "The best-known paper, published in 1966, studied 27 professional men: engineers, physicists, mathematicians, architects, a furniture designer and a commercial artist. Each had one session in a small group and worked on real problems from their jobs. The authors, including James Fadiman and Myron Stolaroff, wrote that in this carefully set-up session the drugs “seem to facilitate creative problem-solving,” especially the moment when an idea appears. They presented this as a first try, not a final proof. The paper lists these solutions, as reported by the participants and the authors, not independently checked: a new approach to the design of a vibratory microtome; a commercial building design accepted by the client; space-probe experiments to measure solar properties; a beam-steering device for a linear electron accelerator; an engineering improvement to a magnetic tape recorder; a chair design accepted by the manufacturer; a letterhead design approved by the customer; a mathematical theorem about NOR-gate circuits; the completion of a furniture-line design; a new conceptual model of a photon that the person found useful; and a private-house design approved by the client. The study had no comparison group and relied largely on what participants said. The authors noted that a true double-blind design is hard, because people can tell whether they got a psychedelic. Later, some famous people described the experience as important to them. Steve Jobs told the journalist John Markoff that taking LSD was “one of the two or three most important things he’d done in his life,” and that people who had never taken it “would never fully understand him.” Kary Mullis, who invented a method for copying DNA called PCR, said in a 1997 BBC interview that he was not on LSD when the idea came, but that his mind had “learned how to get down there,” and “if I had not taken LSD ever would I have still been in PCR? I don’t know, I doubt it, I seriously doubt it.” A 2004 newspaper story claimed Francis Crick saw the shape of DNA while on LSD. That account is second-hand and came after Crick’s death. Crick’s biographer Matt Ridley says the story is wrong, and that Crick’s known use of LSD began in 1967, years after the 1953 discovery. Doug Engelbart and Stewart Brand were among those who took part at IFAS. Markoff, who recorded Jobs’s remark, also wrote that Engelbart had already invented the computer mouse before he took part, and that he could not find a computing breakthrough clearly traced to an LSD experience. Markoff says the IFAS work stopped in 1966, when the drug was made illegal.",
+   "now": "Some of the people who built new tools said the experience mattered to them, and the 1966 paper listed solutions the participants believed they had found. The study is an interesting pilot, not proof. The story that LSD showed Crick the shape of DNA does not hold up. Whether the drugs caused famous inventions is still argued.",
    "verdict": "Still debated.",
-   "thin": "Yes. One uncontrolled pilot study, self-reported results, and a selected, motivated group.",
+   "thin": "Yes. One uncontrolled pilot study, self-reported results, and a selected, motivated group. Famous people’s comments are what they said, not a controlled test. The Crick story is second-hand and disputed.",
    "nums": [
     {
      "v": "27",
@@ -447,8 +447,8 @@ window.WALK={
      "url": "https://www.vox.com/2024/2/14/24067911/a-brief-history-of-silicon-valleys-fascination-with-drugs"
     }
    ],
-   "oh": "The famous inventor in the study had already made his best-known invention before he took part.",
-   "so": "“Creative people took it” is not the same as “it made them creative.”",
+   "oh": "One person in the study, Doug Engelbart, had already invented the computer mouse before he took part.",
+   "so": "People who made famous things have said the experience mattered. A small study listed solutions they thought they had found. Whether the drug caused the inventions is still an open question.",
    "terms": [
     [
      "Pilot study",
@@ -459,10 +459,30 @@ window.WALK={
      "neither the participants nor the researchers know who got the real treatment."
     ]
    ],
-   "src": "Harman, McKim, Mogar, Fadiman and Stolaroff, Psychological Reports, 1966; John Markoff, The San Francisco Standard, 13 October 2026; Vox interview with Markoff, 14 February 2024",
+   "src": "Harman, McKim, Mogar, Fadiman and Stolaroff, Psychological Reports, 1966; Walter Isaacson, Steve Jobs, 2011, as quoted in Salon, 27 October 2011; Kary Mullis, BBC Horizon: Psychedelic Science, 27 February 1997, quoted in Gandy and colleagues, 2022; Alun Rees, Mail on Sunday, 8 August 2004; Matt Ridley, Francis Crick: Discoverer of the Genetic Code; John Markoff, The San Francisco Standard, 13 October 2026; Vox interview with Markoff, 14 February 2024",
    "url": "https://web.archive.org/web/20251211091936/http://www.hofmann.org/papers/creative/psychreports.html",
    "url2": "https://pubmed.ncbi.nlm.nih.gov/5942087/",
    "links": [
+    [
+     "see the 1966 Harman paper (hofmann.org copy)",
+     "https://web.archive.org/web/20251211091936/http://www.hofmann.org/papers/creative/psychreports.html"
+    ],
+    [
+     "see Isaacson on what Jobs told Markoff, in Salon",
+     "https://www.salon.com/2011/10/27/steve_jobs_and_the_quest_for_iphone_enlightenment/"
+    ],
+    [
+     "see Mullis’s 1997 words, quoted in Gandy and colleagues, 2022",
+     "https://journals.sagepub.com/doi/full/10.1177/20503245221097649"
+    ],
+    [
+     "see the 2004 Mail on Sunday Crick story (MAPS reprint)",
+     "https://maps.org/2004/08/08/nobel-prize-genius-crick-was-high-on-lsd-when-he-discovered-dna/"
+    ],
+    [
+     "see Matt Ridley on the Crick story",
+     "https://www.mattridley.co.uk/books/francis-crick-discoverer-of-the-genetic-code/"
+    ],
     [
      "see Markoff in the SF Standard, 2026",
      "https://sfstandard.com/2026/10/13/silicon-valley-psychedelics-sixties-genius/"

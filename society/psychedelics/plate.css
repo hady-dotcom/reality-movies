@@ -62,12 +62,21 @@
 #stage>.hero.live{
   margin-bottom:var(--s3);
   margin-inline:auto;
-  width:min(100%,calc(100dvh - 32rem));
+  width:min(100%,420px);
   max-width:420px;
 }
+#stage>.hero.live .plate-well{
+  width:min(100%,calc(100dvh - 38rem));
+  margin-inline:auto;
+}
 @media(min-width:900px){
-  #stage>.hero.live{width:min(100%,420px)}
+  #stage>.hero.live .plate-well{width:100%}
 }
 @media(prefers-reduced-motion:reduce){
   .hero.live .yr{animation:none}
+}
+
+@media(max-width:600px){
+  .hero.live .plate-note{padding:6px 14px 8px}
+  #stage>.hero.live{margin-bottom:8px}
 }

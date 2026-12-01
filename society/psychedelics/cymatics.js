@@ -158,8 +158,10 @@ function step(dt){
 }
 
 function rounded(c,x,y,w,h,r){
-  const rr=Math.min(r,w/2,h/2);
   c.beginPath();
+  if(w<=1||h<=1){c.rect(x,y,Math.max(0,w),Math.max(0,h));c.closePath();return}
+  const rr=Math.max(0,Math.min(r,w/2,h/2));
+  if(rr<0.5){c.rect(x,y,w,h);c.closePath();return}
   c.moveTo(x+rr,y);
   c.arcTo(x+w,y,x+w,y+h,rr);
   c.arcTo(x+w,y+h,x,y+h,rr);
@@ -316,15 +318,16 @@ function draw(){
 function resize(){
   if(!canvas||!canvas.parentElement)return;
   const rec=canvas.parentElement.getBoundingClientRect();
-  const css=Math.max(1,Math.round(rec.width||canvas.parentElement.clientWidth||1));
+  const css=Math.round(rec.width||canvas.parentElement.clientWidth||0);
+  if(css<8)return;
   dpr=Math.min(2,window.devicePixelRatio||1);
   if(css===cssW&&canvas.width===Math.round(css*dpr))return;
   cssW=css;
   const w=Math.round(css*dpr);
   canvas.width=w;canvas.height=w;
   margin=w*0.072;
-  plateSize=w-2*margin;
-  radius=Math.max(14,plateSize*0.048);
+  plateSize=Math.max(8,w-2*margin);
+  radius=Math.max(0,Math.min(plateSize/2,Math.max(4,plateSize*0.048)));
   drawPlate(w);
   draw();
 }

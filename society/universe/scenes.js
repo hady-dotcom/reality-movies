@@ -249,5 +249,84 @@ SC[16]=(c,t)=>{bg(c,'#070b22','#02030a');const w=once('w16',()=>{const r=rng(16)
  const q=(x,y)=>txt(c,'?',x,y,56,'rgba(255,255,255,.75)','center');q(70,175);q(735,110);q(80,520);q(730,505);
  txt(c,'…carries on past the edge?',400,566,26,'#c9d2ee','center')};
 
+/* 17 Mohist pinhole: light goes straight, so the picture through a tiny hole is upside down */
+SC[17]=(c,t)=>{bg(c,'#0b1236','#02030a');tw(c,stars('s17',60,17,0,0,800,125),t,.55);
+ const hx=360,hy=345,fx=130,sx=620,k=(sx-hx)/(hx-fx);
+ c.fillStyle='rgba(1,3,12,.72)';c.fillRect(hx+9,140,sx+60-hx-9,400);c.strokeStyle='rgba(160,180,240,.28)';c.lineWidth=2;c.strokeRect(hx+9,140,sx+60-hx-9,400);
+ c.fillStyle='rgba(232,236,248,.16)';c.fillRect(sx-8,196,16,300);
+ const fig=(x,y,s,rot,a)=>{c.save();c.translate(x,y);c.rotate(rot);c.scale(s,s);c.globalAlpha=a;c.lineCap='round';c.lineWidth=7;glow(c,0,-30,95,[255,220,150],.3);
+  c.strokeStyle='#ffd479';c.beginPath();c.moveTo(0,-65);c.lineTo(0,-5);c.moveTo(0,-52);c.lineTo(-34,-12);c.moveTo(0,-52);c.lineTo(34,-12);c.stroke();
+  c.fillStyle='#ffd479';c.beginPath();c.arc(0,-80,16,0,TAU);c.fill();
+  c.strokeStyle='#7fd6ff';c.beginPath();c.moveTo(0,-5);c.lineTo(-24,95);c.moveTo(0,-5);c.lineTo(24,95);c.stroke();c.restore()};
+ fig(fx,hy,1,0,1);
+ c.lineWidth=3;c.lineCap='butt';c.setLineDash([14,11]);c.lineDashOffset=-t*46;
+ for(const[dy,col]of[[-96,'#ffd479'],[95,'#7fd6ff'],[-5,'rgba(235,240,255,.7)']]){c.strokeStyle=col;c.beginPath();c.moveTo(fx+22,hy+dy);c.lineTo(sx,hy-dy*k);c.stroke()}
+ c.setLineDash([]);c.lineDashOffset=0;
+ c.fillStyle='#3a4670';c.fillRect(hx-9,140,18,hy-8-140);c.fillRect(hx-9,hy+8,18,540-hy-8);glow(c,hx,hy,30,[255,236,190],.85);
+ fig(sx,hy,k,Math.PI,.82+.14*Math.sin(t*1.6));
+ txt(c,'tiny hole',hx,112,26,'#fff','center');line(c,hx,128,hx,hy-14,'rgba(255,255,255,.55)',2,[4,6]);
+ txt(c,'upside-down picture',sx+10,512,24,'#fff','center');
+ txt(c,'light goes straight, so the picture flips',400,572,25,'#c9d2ee','center')};
+
+/* 18 al-Sufi: the little cloud in Andromeda, and his chart */
+SC[18]=(c,t)=>{bg(c,'#0a1030','#02030a');tw(c,stars('s18',170,18),t,.8);
+ const P={a:[650,440],d:[556,413],b:[465,347],g:[318,253],m:[504,306],n:[522,270]},mx=555,my=255;
+ c.strokeStyle='rgba(150,175,255,.38)';c.lineWidth=2;c.beginPath();c.moveTo(...P.a);c.lineTo(...P.d);c.lineTo(...P.b);c.lineTo(...P.g);c.moveTo(...P.b);c.lineTo(...P.m);c.lineTo(...P.n);c.stroke();
+ for(const[k,r]of[['a',5],['d',4],['b',5],['g',5],['m',3.2],['n',3.2]]){glow(c,P[k][0],P[k][1],18,[190,210,255],.35);dot(c,P[k][0],P[k][1],r,'#fff')}
+ const pu=.75+.25*Math.sin(t*1.2);ell(c,mx,my,86,26,.96,[200,215,255],.5*pu);ell(c,mx,my,40,13,.96,[235,240,255],.7*pu);glow(c,mx,my,16,[255,245,225],.8);
+ txt(c,'“a little cloud”',mx+10,148,30,'#fff','center');arrow(c,mx+4,172,mx-2,214,'rgba(255,255,255,.85)',3,11);
+ c.fillStyle='#d9c48f';c.beginPath();c.roundRect(28,388,262,160,16);c.fill();c.strokeStyle='#8d6e3c';c.lineWidth=3;c.stroke();
+ c.fillStyle='rgba(120,80,30,.12)';c.beginPath();c.roundRect(36,396,246,144,10);c.fill();
+ c.strokeStyle='#3a2813';c.lineWidth=3;c.lineJoin='round';c.fillStyle='rgba(58,40,19,.14)';
+ c.beginPath();c.ellipse(160,468,66,28,0,0,TAU);c.fill();c.stroke();
+ c.beginPath();c.moveTo(224,468);c.lineTo(258,440);c.lineTo(252,468);c.lineTo(258,496);c.closePath();c.fill();c.stroke();
+ c.beginPath();c.arc(118,460,3.4,0,TAU);c.fillStyle='#3a2813';c.fill();
+ c.lineWidth=1.8;for(let k=0;k<3;k++){c.beginPath();c.arc(170+k*18,468,13,-1,1);c.stroke()}
+ const dd=[[0,0],[9,-6],[-7,-8],[7,8],[-8,5],[15,3],[0,-15],[-15,-1],[3,14]];c.fillStyle='#2a1a0a';
+ c.globalAlpha=.7+.3*pu;for(const[x,y]of dd){c.beginPath();c.arc(78+x*.9,466+y*.9,3.4,0,TAU);c.fill()}c.globalAlpha=1;
+ txt(c,'his chart: dots at a fish’s mouth',28,578,23,'#e9eefc','left')};
+
+/* 19 the 1054 guest star: a new light in the dawn sky, and the Crab Nebula it left */
+SC[19]=(c,t)=>{const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#070c28');g.addColorStop(.5,'#1b2760');g.addColorStop(.8,'#6a4a80');g.addColorStop(1,'#e0966a');c.fillStyle=g;c.fillRect(0,0,W,H);
+ tw(c,stars('s19',80,19,0,0,800,330),t,.65);const p=.5+.5*Math.sin(t*1.1),gx=480,gy=240;
+ glow(c,gx,gy,240,[255,226,170],.22+.1*p);glow(c,gx,gy,90,[255,240,210],.75);
+ c.strokeStyle='rgba(255,246,225,.85)';c.lineWidth=3;const L=62+10*p;c.beginPath();c.moveTo(gx-L,gy);c.lineTo(gx+L,gy);c.moveTo(gx,gy-L);c.lineTo(gx,gy+L);c.stroke();dot(c,gx,gy,10,'#fff');
+ glow(c,585,318,22,[190,210,255],.5);dot(c,585,318,4,'#e9efff');
+ const town=once('t19',()=>{const q=new Path2D(),roof=(x,y,w,h)=>{q.moveTo(x-w/2-9,y);q.lineTo(x-w/2+7,y-h);q.lineTo(x+w/2-7,y-h);q.lineTo(x+w/2+9,y);q.closePath()};
+  q.rect(0,505,W,H-505);for(const[x,w,h]of[[250,70,28],[335,64,34],[430,76,30],[525,66,26],[615,72,32],[705,68,28],[775,60,30]]){q.rect(x-w/2+8,505-h,w-16,h);roof(x,505-h+4,w,16)}
+  for(let k=0;k<5;k++){const y=505-34*k,w=86-14*k;q.rect(120-w/2+14,y-26,w-28,26);roof(120,y-24,w,16)}q.rect(118,505-34*5-24,4,44);return q});
+ c.fillStyle='#05071a';c.fill(town);c.fillStyle='#ffd479';for(const[x,y]of[[250,488],[335,484],[525,492],[615,486],[705,490],[120,478],[120,444]])c.fillRect(x-2,y,4,5);
+ txt(c,'guest star',gx,150,30,'#fff','center');
+ const cx=665,cy=175,R=88;c.save();c.beginPath();c.arc(cx,cy,R,0,TAU);c.clip();c.fillStyle='#05071a';c.fillRect(cx-R,cy-R,2*R,2*R);
+ const cr=once('crab',()=>{const r=rng(54),P=[new Path2D(),new Path2D(),new Path2D()];for(let i=0;i<120;i++){const a=r()*TAU,d=20+r()*36,dl=(r()-.5)*1.1,d2=d+(r()-.5)*16,q=P[i%3];q.moveTo(Math.cos(a)*d,Math.sin(a)*d);q.quadraticCurveTo(Math.cos(a+dl/2)*(d+d2)/2+(r()-.5)*18,Math.sin(a+dl/2)*(d+d2)/2+(r()-.5)*18,Math.cos(a+dl)*d2,Math.sin(a+dl)*d2)}return P});
+ c.translate(cx,cy);c.rotate(.5);const b=1+.02*Math.sin(t*.8);c.scale(b*1.2,b*.92);glow(c,0,0,72,[255,120,70],.55);glow(c,0,0,48,[255,190,120],.35);glow(c,0,0,30,[120,170,255],.55);
+ [['rgba(255,110,70,.75)',2.6],['rgba(255,205,140,.6)',1.6],['rgba(120,205,255,.65)',1.8]].forEach(([col,w],j)=>{c.strokeStyle=col;c.lineWidth=w;c.stroke(cr[j])});
+ dot(c,0,0,3.4,'#dff0ff',.7+.3*p);c.restore();ring(c,cx,cy,R,'rgba(255,255,255,.8)',3);
+ txt(c,'same spot today',cx,64,24,'#fff','center');txt(c,'Crab Nebula',cx,286,24,'#fff','center');
+ txt(c,'bright by day for almost a month',400,572,25,'#fff','center')};
+
+/* 20 Ibn Sahl and Ibn al-Haytham: lenses bend light, eyes take light in; the first two-lens tube is Dutch, 1608 */
+SC[20]=(c,t)=>{bg(c,'#0b1236','#02030a');tw(c,stars('s20',60,20,0,0,800,100),t,.5);
+ const flow=(pts,col,n=3,sp=.35)=>{for(let k=0;k<n;k++){const u=((t*sp+k/n)%1)*(pts.length-1),i=Math.min(pts.length-2,u|0),f=u-i,a=pts[i],b=pts[i+1];dot(c,a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,5,col,.95)}};
+ const lens=(x,y,h,w,col)=>{c.beginPath();c.moveTo(x,y-h);c.quadraticCurveTo(x+w,y,x,y+h);c.quadraticCurveTo(x-w,y,x,y-h);c.fillStyle=col;c.fill();c.strokeStyle='rgba(200,225,255,.85)';c.lineWidth=2.5;c.stroke()};
+ // A: a lens bends parallel rays to one point
+ const ys=[160,195,230,265,300];c.lineWidth=3;c.strokeStyle='rgba(255,212,121,.85)';c.beginPath();for(const y of ys){c.moveTo(40,y);c.lineTo(205,y);c.lineTo(395,230)}c.stroke();
+ lens(205,230,92,26,'rgba(120,190,255,.3)');const fp=.7+.3*Math.sin(t*2);glow(c,395,230,38,[255,230,160],.8*fp);dot(c,395,230,5,'#fff');
+ for(const y of ys.filter(v=>v!==230))flow([[40,y],[205,y],[395,230]],'#ffe9b0',2,.3);
+ txt(c,'a lens bends light to a point',225,352,23,'#fff','center');
+ // B: the eye takes light in
+ const ex=330,ey=468;glow(c,62,ey,42,[255,220,150],.7);dot(c,62,ey,12,'#ffd479');
+ c.lineWidth=3;c.strokeStyle='rgba(255,212,121,.85)';c.beginPath();for(const y of[-22,0,22]){c.moveTo(80,ey+y*.3);c.lineTo(250,ey+y)}c.stroke();
+ for(const y of[-22,0,22])flow([[80,ey+y*.3],[250,ey+y],[ex-10,ey]],'#ffe9b0',2,.3);
+ c.beginPath();c.moveTo(250,ey);c.quadraticCurveTo(ex,ey-62,410,ey);c.quadraticCurveTo(ex,ey+62,250,ey);c.fillStyle='#e4eafc';c.fill();
+ dot(c,ex,ey,27,'#4a78d6');dot(c,ex,ey,12,'#070a1c');dot(c,ex+7,ey-8,4,'#fff',.9);
+ txt(c,'the eye takes light in',225,556,23,'#fff','center');
+ // C: two lenses in a tube, first recorded in the Netherlands
+ const ay=330;c.fillStyle='rgba(70,86,140,.55)';c.beginPath();c.roundRect(480,ay-52,270,104,14);c.fill();c.strokeStyle='rgba(190,205,245,.7)';c.lineWidth=3;c.stroke();
+ c.lineWidth=2.5;c.strokeStyle='rgba(255,212,121,.9)';c.beginPath();for(const o of[-32,-12,12,32]){c.moveTo(440,ay+o);c.lineTo(510,ay+o);c.lineTo(690,ay+o*.2);c.lineTo(725,ay+o*.2)}c.stroke();
+ lens(510,ay,46,14,'rgba(120,190,255,.35)');lens(700,ay,22,-8,'rgba(255,150,150,.3)');
+ txt(c,'1608',615,196,58,'#ffd479','center');txt(c,'Netherlands',615,248,26,'#fff','center');
+ txt(c,'two lenses in a tube',615,418,23,'#fff','center')};
+
 window.SCENES=SC;
 })();

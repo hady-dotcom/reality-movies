@@ -4,7 +4,7 @@
 const U=window.UNI,S=U.stops,N=S.length,SC=window.SCENES,$=s=>document.querySelector(s),st=$('#stage');
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const KL=U.kl,KD=U.kd,RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const STILL={1:3,4:8,5:2,6:1,7:9,8:12.5,9:6,11:9,12:8,14:2,16:0};
+const STILL={1:3,4:8,5:2,6:1,7:9,8:12.5,9:6,11:9,12:8,14:2,16:0,17:3,18:2,19:2,20:3};
 let i=Math.max(0,Math.min(N+1,parseInt(new URLSearchParams(location.search).get('stop')||'0')||0));
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),lerp=(a,b,t)=>a+(b-a)*t,ease=x=>{x=clamp(x);return x*x*(3-2*x)};
 const tl=cur=>`<div class="tl" aria-hidden="true">${S.map((s,j)=>`<b class="${s.k}${j<cur-1?' done':''}${j===cur-1?' now':''}"></b>`).join('')}</div>`;
@@ -55,7 +55,8 @@ function drawHud(now){if(!hx||i<1||i>N)return;const h=S[i-1].hud,w=hv._w,H=hv._h
  const x0=30,x1=w-30,ay=80,X=v=>x0+(Math.log10(v)-lo)/(hi-lo)*(x1-x0);
  c.strokeStyle='rgba(255,255,255,.35)';c.lineWidth=2;c.beginPath();c.moveTo(x0,ay);c.lineTo(x1,ay);c.stroke();
  const span=hi-lo,step=h.axis==='m'?(span>14?5:1):(span>6?2:1);c.font=FNT(500,10);c.textAlign='center';
- for(let e2=Math.ceil(lo/step-1e-9)*step;e2<=hi+1e-9;e2+=step){const x=x0+(e2-lo)/(hi-lo)*(x1-x0);c.strokeStyle='rgba(255,255,255,.35)';c.lineWidth=1;c.beginPath();c.moveTo(x,ay-4);c.lineTo(x,ay+4);c.stroke();const tx=fmt(h.axis,e2),tw=c.measureText(tx).width;c.fillStyle='#8d94ad';c.fillText(tx,clamp(x,tw/2+16,w-tw/2-16),ay+12)}
+ const TK=[];if(h.ticks){for(const a of h.ticks){const e2=Math.log10(a[0]);if(e2>=lo-1e-9&&e2<=hi+1e-9)TK.push([e2,a[1]])}}else for(let e2=Math.ceil(lo/step-1e-9)*step;e2<=hi+1e-9;e2+=step)TK.push([e2,fmt(h.axis,e2)]);
+ for(const[e2,tx]of TK){const x=x0+(e2-lo)/(hi-lo)*(x1-x0);c.strokeStyle='rgba(255,255,255,.35)';c.lineWidth=1;c.beginPath();c.moveTo(x,ay-4);c.lineTo(x,ay+4);c.stroke();const tw=c.measureText(tx).width;c.fillStyle='#8d94ad';c.fillText(tx,clamp(x,tw/2+16,w-tw/2-16),ay+12)}
  c.font=FNT(600,11);c.globalAlpha=fade;
  const rowY=[66,51,36],rows=[[],[],[]],ms=h.marks.filter(m=>{const x=X(m.v);return x>=x0-6&&x<=x1+6}).sort((a,b)=>a.v-b.v);
  for(const m of ms){const x=X(m.v),tw=c.measureText(m.l).width,l=clamp(x,10+tw/2,w-10-tw/2)-tw/2,r=l+tw;let row=m.row||0;

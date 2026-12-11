@@ -4,7 +4,7 @@
 const U=window.UNI,S=U.stops,N=S.length,SC=window.SCENES,$=s=>document.querySelector(s),st=$('#stage');
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const KL=U.kl,KD=U.kd,RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const STILL={1:3,4:8,5:2,6:1,7:9,8:12.5,9:6,11:9,12:8,14:2,16:0,17:3,18:2,19:2,20:3};
+const STILL={1:3,4:8,5:2,6:1,7:9,8:12.5,9:6,11:9,12:8,14:2,16:0,17:3,18:2,19:2,20:3,21:3};
 let i=Math.max(0,Math.min(N+1,parseInt(new URLSearchParams(location.search).get('stop')||'0')||0));
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),lerp=(a,b,t)=>a+(b-a)*t,ease=x=>{x=clamp(x);return x*x*(3-2*x)};
 const tl=cur=>`<div class="tl" aria-hidden="true">${S.map((s,j)=>`<b class="${s.k}${j<cur-1?' done':''}${j===cur-1?' now':''}"></b>`).join('')}</div>`;
@@ -14,10 +14,10 @@ const quote=q=>q?`<figure class="sec quote"><blockquote>“${esc(q.t)}”</block
 const chart=a=>`<div class="sec chart"><h3>Then and now</h3>${a.map(n=>`<div class="row"><div class="rl"><b>${esc(n.v)}</b> ${esc(n.label)}</div><div class="meter"><i style="width:${Math.max(1.5,n.bar*100)}%"></i></div><a class="rs" href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.src)}</a></div>`).join('')}</div>`;
 function view(){
  if(i===0)return `<div class="eyebrow">Reality Society · a film-walk</div><h1 class="large">${esc(U.title)}</h1><p class="lede">${esc(U.intro)}</p>${hero('','The camera keeps pulling back through the stars while three rings spread out, one for a new tool, one for a new word and one for the sky answering back.',false)}<div style="height:var(--s2)"></div>${legend()}${tl(0)}<p class="sec"><button class="pill" id="start">Start the walk</button></p><p class="foot">${esc(U.note)}</p>`;
- if(i===N+1)return `<div class="end"><div class="eyebrow">End of the walk</div><h1 class="large">${esc(U.endTitle)}</h1>${hero('','The camera pulled all the way back, with a ring for each new tool, new word and answer from the sky.',false)}<div style="height:var(--s2)"></div>${tl(N+1)}<div class="sec oh k-tool"><p>${esc(U.endOh)}</p></div>${U.endLines.map(l=>`<div class="sec panel"><p>${esc(l)}</p></div>`).join('')}${chart(U.summary)}<div class="sec panel"><h3>Still open</h3>${U.gaps.map(g=>`<p style="margin-bottom:8px">• ${esc(g)}</p>`).join('')}</div><div class="sec list"><a href="../">More walks on Reality Society <span>›</span></a><a href="../../">Reality Sourcing <span>›</span></a></div></div>`;
+ if(i===N+1)return `<div class="end"><div class="eyebrow">End of the walk</div><h1 class="large">${esc(U.endTitle)}</h1>${hero('','A ladder of eight stones that grow bigger as you go down: the naked-eye sky, the spyglass, the first measured star at 11 light-years, our galaxy at about 100,000, Andromeda at 2.5 million, space stretching, 3,000 galaxies in a pinhead of sky, and 93 billion light-years with a question mark beyond.',false)}<div style="height:var(--s2)"></div>${tl(N+1)}<div class="sec panel jny"><h3>Junctions of the journey</h3><ol>${U.journey.map(j=>`<li><button type="button" class="jr k-${j.k}" data-go="${j.n}"><span class="jy">${esc(j.y)}</span><span class="jt">${esc(j.t)}</span><span class="jc" aria-hidden="true">›</span></button></li>`).join('')}</ol></div><div class="sec oh k-tool thesis"><p>${esc(U.endOh)}</p></div><div class="sec panel"><h3>More threads</h3>${U.endLines.map(l=>`<p style="margin-bottom:10px">${esc(l)}</p>`).join('')}</div>${chart(U.summary)}<div class="sec panel"><h3>Still open</h3>${U.gaps.map(g=>`<p style="margin-bottom:8px">• ${esc(g)}</p>`).join('')}</div><div class="sec list"><a href="../">More walks on Reality Society <span>›</span></a><a href="../../">Reality Sourcing <span>›</span></a></div></div>`;
  const s=S[i-1];
  return `<article class="stop k-${s.k}">${hero(s.y,s.alt,true)}
- <div class="txt"><div class="meta"><span class="chip k k-${s.k}"><i></i>${KL[s.k]}</span><span class="chip">${i} of ${N}</span>${s.thin?'<span class="chip">Thin evidence</span>':''}</div>
+ <div class="txt"><div class="meta"><span class="chip k k-${s.k}"><i></i>${KL[s.k]}</span>${s.lp?`<span class="chip lp">${esc(s.lp)}</span>`:`<span class="chip">${i} of ${N}</span>`}${s.thin?'<span class="chip">Thin evidence</span>':''}</div>
  <h2>${esc(s.head)}</h2><p class="who">${esc(s.place)} · ${esc(s.who)}</p>${tl(i)}
  ${quote(s.quote)}<section class="sec"><h3>Then</h3><p>${esc(s.then)}</p></section><section class="sec"><h3>What changed</h3><p>${esc(s.changed)}</p></section><section class="sec"><h3>Now</h3><p>${esc(s.now)}</p></section>
  ${s.word?`<section class="sec word"><h3>The word</h3><div class="wd"><span class="a">${esc(s.word[0])}</span><i>→</i><span class="b">${esc(s.word[1])}</span></div><p>${esc(s.word[2])}</p></section>`:''}
@@ -31,7 +31,7 @@ let raf=0,t0=0,lastDraw=0,ema=6,slow=0,seen=true,hudDirty=true,io=null,lastW=0,m
 const TRANS=900;
 function size(){cv=$('#uc');hv=$('#hc');if(!cv)return;const d=maxD,r=cv.getBoundingClientRect();lastW=Math.round(r.width);hudDirty=true;cv.width=Math.max(2,Math.round(r.width*d));cv.height=Math.max(2,Math.round(r.height*d));cx2=cv.getContext('2d');
  if(hv){const q=hv.getBoundingClientRect();hv.width=Math.max(2,Math.round(q.width*d));hv.height=Math.max(2,Math.round(q.height*d));hx=hv.getContext('2d');hx.setTransform(d,0,0,d,0,0);hv._w=q.width;hv._h=q.height}}
-const sceneIdx=()=>i===0||i===N+1?0:S[i-1].scene;
+const sceneIdx=()=>i===0?0:i===N+1?21:S[i-1].scene;
 function drawScene(t){const k=cx2.canvas.width/800;cx2.setTransform(k,0,0,cx2.canvas.height/600,0,0);cx2.globalAlpha=1;cx2.setLineDash([]);cx2.lineCap='butt';SC[sceneIdx()](cx2,t)}
 const sup={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
 function fmt(ax,e){if(ax==='m')return '10'+String(e).split('').map(c=>sup[c]).join('');const t={0:'1',1:'10',2:'100',3:'1k',4:'10k',5:'100k',6:'1M',7:'10M',8:'100M',9:'1B',10:'10B',11:'100B',12:'1T'};return t[e]||('1e'+e)}
@@ -98,6 +98,7 @@ function go(d){if(i===N+1&&d>0){location.href='../';return}const n=Math.max(0,Ma
  busy=1;st.style.setProperty('--dx',(d>0?-24:24)+'px');st.classList.add('out');
  setTimeout(()=>{i=n;render(d);st.style.setProperty('--dx',(d>0?24:-24)+'px');void st.offsetWidth;st.style.setProperty('--dx','0px');st.classList.remove('out');busy=0},200)}
 window.__go=n=>{snap=null;i=n;render(0)};window.__seek=s=>{t0=performance.now()-s*1000;snap=null};
+st.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-go]');if(b)go(parseInt(b.dataset.go,10)-i)});
 $('#prev').onclick=()=>go(-1);$('#next').onclick=()=>go(1);
 addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
 let sx=0,sy=0,sT=0,multi=false;

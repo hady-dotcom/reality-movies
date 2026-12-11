@@ -328,5 +328,18 @@ SC[20]=(c,t)=>{bg(c,'#0b1236','#02030a');tw(c,stars('s20',60,20,0,0,800,100),t,.
  txt(c,'1608',615,196,58,'#ffd479','center');txt(c,'Netherlands',615,248,26,'#fff','center');
  txt(c,'two lenses in a tube',615,418,23,'#fff','center')};
 
+/* 21 summary slide: a ladder of stones, each bigger than the last */
+SC[21]=(c,t)=>{bg(c,'#0b1236','#02030a');tw(c,stars('s21',90,21),t,.45);
+ const R=[['Naked-eye sky','only what eyes can catch'],['Spyglass · 1609','the Milky Way turns into stars'],['First star measured · 1838','11 light-years away'],['Our galaxy · 1920s','about 100,000 light-years across'],['Andromeda · 1923–25','2.5 million light-years'],['Space stretching · 1929','far galaxies fly off faster'],['A pinhead of sky · 1995','3,000 galaxies'],['What we can see · now','93 billion light-years, and beyond?']];
+ const cols=['#9fb0e6','#8fb4ff','#7fd0ff','#78e0d0','#a8e68a','#ffd479','#ffb070','#ff8f8f'],x0=58,y0=52,dy=68,rad=k=>7+k*2.6;
+ c.strokeStyle='rgba(180,200,255,.35)';c.lineWidth=2.5;c.setLineDash([3,8]);c.lineCap='round';c.beginPath();c.moveTo(x0,y0);c.lineTo(x0,y0+dy*7);c.stroke();c.setLineDash([]);c.lineCap='butt';
+ const u=(t*.12)%1,ty=y0+u*dy*7;glow(c,x0,ty,26,[255,236,190],.7);dot(c,x0,ty,3.5,'#fff');
+ for(let k=0;k<8;k++){const y=y0+k*dy,r=rad(k)*(1+.03*Math.sin(t*1.4+k)),col=cols[k];
+  glow(c,x0,y,r*2.1,[255,255,255],.1);ring(c,x0,y,r+5,'rgba(255,255,255,.22)',2);dot(c,x0,y,r,col);
+  txt(c,R[k][0],106,y-14,31,'#fff','left');txt(c,R[k][1],106,y+18,25,k===7?'#ffc2c2':'#ffd98f','left');
+  const bw=18+k*14,bx=630;c.fillStyle=cols[k];c.globalAlpha=.9;c.beginPath();c.roundRect(bx,y-7,bw,14,7);c.fill();c.globalAlpha=1;
+  if(k===7){c.setLineDash([5,6]);c.strokeStyle='rgba(255,194,194,.8)';c.lineWidth=2;c.beginPath();c.roundRect(bx+bw+8,y-7,34,14,7);c.stroke();c.setLineDash([])}}
+ txt(c,'?',x0,y0+7*dy+1,36,'#fff','center')};
+
 window.SCENES=SC;
 })();
